@@ -1105,7 +1105,7 @@ main > section{overflow-x:clip}
 
   <!-- BANDA DE VIDEO -->
   <figure class="vband" data-reveal>
-    <div class="ph" data-file="media/01-zyphra/video.mp4" data-video="media/01-zyphra/video.mp4"></div>
+    <div class="ph" data-file="media/01-zyphra/video.mp4" data-video="media/01-zyphra/video.mp4" data-poster="media/01-zyphra/hero.jpg"></div>
     <figcaption>Zyphra en movimiento — proceso y propuesta.</figcaption>
   </figure>
 
@@ -1210,7 +1210,7 @@ main > section{overflow-x:clip}
         </p>
       </div>
       <figure class="shot col-4 start-9 bleed-r" data-reveal>
-        <div class="ph ph--square" data-file="media/01-zyphra/parque.mp4" data-video="media/01-zyphra/parque.mp4"></div>
+        <div class="ph ph--square" data-file="media/01-zyphra/parque.mp4" data-video="media/01-zyphra/parque.mp4" data-poster="media/01-zyphra/render.jpg"></div>
         <figcaption>El parque eólico completo con la fachada aplicada.</figcaption>
       </figure>
     </div>
@@ -1446,7 +1446,7 @@ main > section{overflow-x:clip}
 
   <!-- BANDA DE VIDEO -->
   <figure class="vband" data-reveal>
-    <div class="ph" data-file="media/03-tokio/video.mp4" data-video="media/03-tokio/video.mp4"></div>
+    <div class="ph" data-file="media/03-tokio/video.mp4" data-video="media/03-tokio/video.mp4" data-poster="media/03-tokio/render.jpg"></div>
     <figcaption>Tokio rodando — 60 km/h con un metro de radio de giro.</figcaption>
   </figure>
 
@@ -1477,7 +1477,7 @@ main > section{overflow-x:clip}
           <figcaption>Render final con la librea del equipo.</figcaption>
         </figure>
         <figure class="shot" data-reveal style="margin-top:var(--s-3)">
-          <div class="ph" data-file="media/03-tokio/equipo.mp4" data-video="media/03-tokio/equipo.mp4"></div>
+          <div class="ph" data-file="media/03-tokio/equipo.mp4" data-video="media/03-tokio/equipo.mp4" data-poster="media/03-tokio/kart.jpg"></div>
           <figcaption>El equipo y el kart terminado.</figcaption>
         </figure>
       </div>
@@ -1754,7 +1754,7 @@ main > section{overflow-x:clip}
 
   <!-- VIDEO + VALIDACIÓN -->
   <figure class="vband" data-reveal>
-    <div class="ph" data-file="media/04-fondo/video.mp4" data-video="media/04-fondo/video.mp4"></div>
+    <div class="ph" data-file="media/04-fondo/video.mp4" data-video="media/04-fondo/video.mp4" data-poster="media/04-fondo/hero.jpg"></div>
     <figcaption>El video de la propuesta presentada a Comfama.</figcaption>
   </figure>
 
@@ -2276,6 +2276,14 @@ main > section{overflow-x:clip}
       v.setAttribute('muted',''); v.setAttribute('playsinline','');
       v.preload = 'none';
       v.className = 'ph__video';
+      // Imagen de portada: se ve al instante mientras el video baja, en vez
+      // del recuadro vacío. Un MP4 de 3 MB tarda ~5 s en esta conexión.
+      var poster = ph.getAttribute('data-poster');
+      if (poster){
+        v.poster = poster;
+        v.style.opacity = '1';          // el póster ya es contenido visible
+        ph.classList.add('is-loaded');
+      }
       ph.appendChild(v);
       v.addEventListener('loadeddata', function(){
         ph.classList.add('is-loaded');
@@ -2301,7 +2309,12 @@ main > section{overflow-x:clip}
               var p = v.play(); if (p && p.catch) p.catch(function(){});
             } else { v.pause(); }
           });
-        }, {threshold:.25});
+        }, {
+          // Empieza a descargar cuando aún falta una pantalla y media para
+          // llegar, no cuando ya está a la vista. Así llega listo.
+          rootMargin: '150% 0px 150% 0px',
+          threshold: 0.01
+        });
         vio.observe(ph);
       }
 
