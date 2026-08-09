@@ -1,0 +1,17 @@
+# Capturas de Pinterest de otros diseñadores. Nos sirven para trabajar,
+# pero no deben publicarse: es obra ajena y el repositorio es público.
+referencias/
+
+# Decks y PDFs originales. Pesan 118 MB y nada del sitio los enlaza.
+docs/
+
+# Herramienta interna para identificar los videos, no es parte del sitio.
+revisar-videos.html
+
+# Videos y fotos sin clasificar
+media/por-clasificar/
+
+# Basura del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
