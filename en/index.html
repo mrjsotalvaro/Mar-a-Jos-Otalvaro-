@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>María José Otálvaro — Product Design</title>
+<meta name="description" content="Portfolio of María José Otálvaro. Product Design Engineering with a Design Management concentration, Universidad EAFIT, Colombia. Five projects across product, engineering, service and representation.">
+
+<!-- Vista previa al compartir el enlace (WhatsApp, LinkedIn, correo).
+     og:image y og:url deben ser URL absolutas: las rutas relativas no
+     funcionan en la mayoría de plataformas. Si cambias de dominio, hay
+     que actualizar estas dos líneas. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="María José Otálvaro — Product Design">
+<meta property="og:description" content="Five product design projects: a wind turbine for Enel Green Power, a bioinspired lamp, an electric go-kart, a service for Comfama, and a 7:1 scale minifigure.">
+<link rel="alternate" hreflang="es" href="https://mrjsotalvaro.github.io/Mar-a-Jos-Otalvaro-/">
+<link rel="alternate" hreflang="en" href="https://mrjsotalvaro.github.io/Mar-a-Jos-Otalvaro-/en/">
+<link rel="alternate" hreflang="x-default" href="https://mrjsotalvaro.github.io/Mar-a-Jos-Otalvaro-/">
+<meta property="og:url" content="https://mrjsotalvaro.github.io/Mar-a-Jos-Otalvaro-/en/">
+<meta property="og:image" content="https://mrjsotalvaro.github.io/Mar-a-Jos-Otalvaro-/media/01-zyphra/hero.jpg">
+<meta property="og:image:alt" content="Wind farm with the sculptural Zyphra shell applied to the towers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="María José Otálvaro">
+<meta name="theme-color" content="#17150f">
+
+<!-- Ícono de pestaña: SVG incrustado, sin archivo aparte -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317150f'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='38' fill='%23f4f0e8' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   TOKENS  —  ⚠ PALETA PLACEHOLDER (neutros derivados de fotografía)
+   Todo el color del sitio vive en este bloque. Cuando definamos la
+   paleta real, solo se reemplazan estos valores. Nada más.
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  /* Neutros base — blancos cálidos y negros suaves, no #fff ni #000 */
+  --ink:            #17150f;   /* negro suave, tierra */
+  --ink-soft:       #3b372e;
+  --paper:          #f4f0e8;   /* blanco cálido */
+  --paper-warm:     #ebe4d8;
+  --mist:           #b9b3a6;   /* gris neutro cálido */
+
+  /* Texto sobre fotografía */
+  --on-photo:       #f7f4ee;
+  --on-photo-dim:   rgba(247,244,238,.66);
+  --on-photo-faint: rgba(247,244,238,.38);
+
+  /* Vidrio */
+  --glass-bg:       rgba(255,255,255,.07);
+  --glass-bg-strong:rgba(28,25,20,.34);
+  --glass-line:     rgba(255,255,255,.16);
+  --glass-line-hi:  rgba(255,255,255,.34);
+  --glass-blur:     18px;
+
+  /* Tintes por proyecto — PLACEHOLDER: neutros tomados de las fotos.
+     Estos 4 pares son los que reciben la paleta real más adelante. */
+  --p1-tint:  #8e9490;  --p1-deep:#171b19;  /* Zyphra  · gris viento / oliva apagado */
+  --p2-tint:  #b39b74;  --p2-deep:#1d1811;  /* Ámbar   · ámbar desaturado */
+  --p3-tint:  #9a9a9e;  --p3-deep:#141416;  /* Tokio   · grafito / acero */
+  --p4-tint:  #a89a92;  --p4-deep:#1a1614;  /* Fondo   · terracota apagada */
+  --p5-tint:  #8f9a86;  --p5-deep:#161a14;  /* Concho  · verde musgo apagado */
+
+  /* Tipografía */
+  --display: 'Instrument Serif', Georgia, serif;
+  --body:    'Barlow', system-ui, -apple-system, sans-serif;
+
+  --step--1: clamp(.78rem, .74rem + .18vw, .86rem);
+  --step-0:  clamp(1rem, .96rem + .22vw, 1.12rem);
+  --step-1:  clamp(1.2rem, 1.1rem + .5vw, 1.5rem);
+  --step-2:  clamp(1.6rem, 1.35rem + 1.2vw, 2.4rem);
+  --step-3:  clamp(2.2rem, 1.6rem + 2.8vw, 4rem);
+  --step-4:  clamp(3rem, 1.6rem + 6.4vw, 8.5rem);
+
+  /* Espaciado — escala espaciosa (density baja, sitio editorial) */
+  --s-1:.5rem; --s-2:1rem; --s-3:1.5rem; --s-4:2.5rem;
+  --s-5:4rem;  --s-6:6rem; --s-7:9rem;   --s-8:14rem;
+
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --ease-out-soft: cubic-bezier(.16,1,.3,1);
+  --maxw: 1320px;
+}
+
+/* ── Reset ───────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+  /* 'clip' y no 'hidden': elimina el scroll horizontal sin convertir la raíz
+     en contenedor de scroll, así position:fixed y el scroll suave siguen bien. */
+  overflow-x:clip;
+}
+body{
+  margin:0;
+  font-family:var(--body);
+  font-size:var(--step-0);
+  line-height:1.65;
+  color:var(--on-photo);
+  background:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0}
+h1,h2,h3,h4{margin:0;font-weight:400;line-height:1.02;letter-spacing:-.025em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+
+::selection{background:var(--on-photo);color:var(--ink)}
+
+/* Foco visible — nunca se elimina */
+:focus-visible{
+  outline:2px solid var(--on-photo);
+  outline-offset:4px;
+  border-radius:4px;
+}
+
+/* ── Tipografía display ──────────────────────────────────────────── */
+.display{
+  font-family:var(--display);
+  font-weight:400;
+}
+/* La itálica de Fraunces es una itálica real, no una oblicua:
+   por eso se mezcla dentro de la frase sin desentonar. */
+em, .it{
+  font-family:var(--display);
+  font-style:italic;
+  font-weight:400;
+}
+.display em{font-size:1.02em;letter-spacing:-.01em}
+
+.eyebrow{
+  font-family:var(--body);
+  font-size:var(--step--1);
+  font-weight:500;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--on-photo-dim);
+}
+.lede{
+  font-size:var(--step-1);
+  line-height:1.5;
+  font-weight:300;
+  color:var(--on-photo-dim);
+}
+.body-copy{color:var(--on-photo-dim);max-width:62ch}
+.body-copy + .body-copy{margin-top:var(--s-2)}
+.body-copy em{color:var(--on-photo);font-size:1.08em}
+
+/* ══════════════════════════════════════════════════════════════════
+   ESCENA — fondo fotográfico fijo con crossfade cinematográfico
+   Un solo lienzo detrás de todo el sitio. Las capas se funden entre
+   sí según cuánto ocupa cada sección la pantalla: nunca hay un borde
+   duro entre un proyecto y el siguiente.
+   ══════════════════════════════════════════════════════════════════ */
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.scene__layer{
+  position:absolute;inset:-6% -4%;
+  background-size:cover;
+  background-position:center;
+  opacity:0;
+  will-change:opacity,transform;
+  transform:scale(1.06);
+}
+/* Profundidad de campo: el fondo vive ligeramente fuera de foco
+   para que el contenido enfocado se despegue del plano trasero. */
+.scene__layer--blur{filter:blur(6px) saturate(.82)}
+/* Para escenas cuya imagen es clara (una lámina blanca, por ejemplo):
+   sin esto el texto blanco encima queda ilegible. */
+.scene__layer--light{filter:blur(9px) saturate(.7) brightness(.34)}
+.scene__video{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity .55s var(--ease);
+}
+
+/* Scrim: garantiza contraste de texto sobre cualquier fotografía */
+.scene__scrim{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(0,0,0,0) 0%, rgba(0,0,0,.42) 100%),
+    linear-gradient(180deg, rgba(10,9,7,.55) 0%, rgba(10,9,7,.28) 35%, rgba(10,9,7,.62) 100%);
+}
+/* Grano fino — textura editorial, evita el look "CSS plano" */
+.grain{
+  position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.16;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+
+main{position:relative;z-index:1}
+
+/* ══════════════════════════════════════════════════════════════════
+   NAVEGACIÓN — píldora de vidrio flotante
+   ══════════════════════════════════════════════════════════════════ */
+.nav{
+  position:fixed;top:1.25rem;left:50%;transform:translateX(-50%);
+  z-index:60;
+  display:flex;align-items:center;gap:.35rem;
+  padding:.4rem .45rem;
+  border-radius:999px;
+  background:var(--glass-bg-strong);
+  border:0;
+  backdrop-filter:blur(var(--glass-blur)) saturate(1.4);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.4);
+  box-shadow:0 8px 32px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12);
+  overflow:hidden;
+  max-width:calc(100vw - 2rem);
+}
+.nav__progress{
+  position:absolute;left:0;bottom:0;height:1px;width:0%;
+  background:var(--on-photo);opacity:.5;
+  transition:width .12s linear;
+}
+/* Botón de idioma: separado del resto por una línea fina, para que se lea
+   como un control distinto y no como un proyecto más. */
+.nav__lang{
+  margin-left:.3rem;padding-inline:.85rem;
+  border-left:1px solid var(--glass-line);
+  border-radius:0 999px 999px 0;
+  font-weight:500;letter-spacing:.1em;
+}
+.nav__link{
+  position:relative;
+  display:flex;align-items:baseline;gap:.45rem;
+  padding:.5rem .85rem;
+  border-radius:999px;
+  font-size:var(--step--1);
+  letter-spacing:.04em;
+  color:var(--on-photo-dim);
+  white-space:nowrap;
+  transition:color .3s var(--ease), background .3s var(--ease);
+  min-height:44px;                /* objetivo táctil ≥44px */
+  align-items:center;
+}
+.nav__link:hover{color:var(--on-photo);background:rgba(255,255,255,.07)}
+.nav__link[aria-current="true"]{color:var(--ink);background:var(--on-photo)}
+.nav__num{
+  font-family:var(--display);font-style:italic;font-size:.86em;opacity:.7;
+}
+.nav__name{font-weight:500}
+.nav__home{padding-inline:.9rem}
+.nav__home .nav__name{font-family:var(--display);font-size:1.05em;letter-spacing:0}
+
+@media (max-width:760px){
+  .nav{gap:.1rem;padding:.35rem}
+  .nav__name{display:none}
+  .nav__home .nav__name{display:inline}
+  /* 44px es el mínimo táctil: con el nombre oculto, solo el número
+     dejaba botones de 32px de ancho, imposibles de acertar con el pulgar. */
+  /* Botón de idioma: separado del resto por una línea fina, para que se lea
+   como un control distinto y no como un proyecto más. */
+.nav__lang{
+  margin-left:.3rem;padding-inline:.85rem;
+  border-left:1px solid var(--glass-line);
+  border-radius:0 999px 999px 0;
+  font-weight:500;letter-spacing:.1em;
+}
+.nav__link{padding:.5rem .55rem;min-width:44px;justify-content:center}
+  .nav__num{font-size:1em;opacity:1}
+}
+
+.skip{
+  position:fixed;top:0;left:0;z-index:100;
+  padding:.9rem 1.4rem;background:var(--paper);color:var(--ink);
+  border-radius:0 0 12px 0;font-size:var(--step--1);
+  transform:translateY(-120%);
+  transition:transform .25s var(--ease);
+}
+.skip:focus-visible,.skip:focus{transform:translateY(0)}
+
+/* ══════════════════════════════════════════════════════════════════
+   LAYOUT
+   ══════════════════════════════════════════════════════════════════ */
+/* Los desbordes intencionales (.bleed-*) y los motifs salen del ancho del
+   contenedor a propósito. Se recortan a nivel de sección para que eso nunca
+   se convierta en scroll horizontal. 'clip' en vez de 'hidden': no crea un
+   contenedor de scroll ni fuerza el eje Y. */
+main > section{overflow-x:clip}
+
+.section{position:relative;padding-block:var(--s-8)}
+.wrap{width:min(100% - 2.5rem, var(--maxw));margin-inline:auto}
+.wrap--narrow{width:min(100% - 2.5rem, 940px)}
+@media (max-width:640px){.section{padding-block:var(--s-6)}}
+
+/* ══════════════════════════════════════════════════════════════════
+   VIDRIO
+   ══════════════════════════════════════════════════════════════════ */
+/* Vidrio líquido: relleno casi invisible + trazo de borde en degradado,
+   recortado con máscara XOR. El borde brilla arriba y abajo y desaparece en
+   el centro, que es lo que hace que el bloque parezca un canto de cristal
+   en vez de una caja con borde. */
+.glass{
+  position:relative;
+  overflow:hidden;
+  background:var(--glass-bg);
+  background-blend-mode:luminosity;
+  border:0;
+  backdrop-filter:blur(var(--glass-blur)) saturate(1.25);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.25);
+  box-shadow:4px 4px 4px rgba(0,0,0,.05), inset 0 1px 1px rgba(255,255,255,.12);
+}
+.glass::before,.nav::before,.pill::before{
+  content:'';
+  position:absolute;inset:0;
+  border-radius:inherit;
+  padding:1.4px;
+  background:linear-gradient(180deg,
+    rgba(255,255,255,.45) 0%,
+    rgba(255,255,255,.15) 20%,
+    rgba(255,255,255,0)   40%,
+    rgba(255,255,255,0)   60%,
+    rgba(255,255,255,.15) 80%,
+    rgba(255,255,255,.45) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+          mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          mask-composite:exclude;
+  pointer-events:none;
+}
+/* Variante fuerte para la píldora principal */
+.pill{--glass-blur:50px}
+.card{border-radius:20px;padding:clamp(1.6rem,3.2vw,2.8rem)}
+
+/* Botón píldora translúcido */
+.pill{
+  display:inline-flex;align-items:center;gap:.7rem;
+  min-height:48px;padding:.85rem 1.6rem;
+  border-radius:999px;
+  font-size:var(--step--1);font-weight:500;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--on-photo);
+  background:var(--glass-bg);
+  border:0;
+  position:relative;overflow:hidden;
+  backdrop-filter:blur(50px) saturate(1.3);
+  -webkit-backdrop-filter:blur(50px) saturate(1.3);
+  box-shadow:4px 4px 4px rgba(0,0,0,.05), inset 0 1px 1px rgba(255,255,255,.15);
+  cursor:pointer;
+  transition:background .35s var(--ease), border-color .35s var(--ease), color .35s var(--ease);
+  will-change:transform;
+}
+.pill:hover{background:rgba(255,255,255,.16);border-color:var(--on-photo)}
+.pill__dot{
+  width:6px;height:6px;border-radius:50%;
+  background:currentColor;opacity:.75;
+  transition:transform .4s var(--ease-out-soft);
+}
+.pill:hover .pill__dot{transform:translateX(4px) scale(1.3)}
+/* Peso y formato del archivo antes de que la persona decida descargarlo */
+.pill__meta{
+  font-size:.62rem;letter-spacing:.1em;
+  opacity:.6;text-transform:none;font-weight:400;
+  padding-left:.7rem;margin-left:.15rem;
+  border-left:1px solid var(--glass-line-hi);
+}
+@media (max-width:520px){.pill__meta{display:none}}
+
+/* ══════════════════════════════════════════════════════════════════
+   IMÁGENES — marco de carga + desbordes intencionales
+   ══════════════════════════════════════════════════════════════════ */
+.shot{margin:0;position:relative}
+.ph{
+  position:relative;overflow:hidden;border-radius:16px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.055), rgba(255,255,255,.015)),
+    var(--ink);
+  border:1px solid var(--glass-line);
+  aspect-ratio:4/3;
+}
+.ph--tall{aspect-ratio:3/4}
+/* Planos y despieces: un dibujo de línea no se puede recortar, y sobre
+   fondo oscuro no se lee. Se muestra completo y sobre papel. */
+.ph--plano{background:#eef0f1;border-color:rgba(255,255,255,.28)}
+.ph--plano img{object-fit:contain;padding:1.25rem}
+.ph--plano.is-loaded:hover img{transform:none;filter:none}
+.ph--plano::after{color:rgba(20,20,20,.4);border-top-color:rgba(0,0,0,.12);background:rgba(255,255,255,.5)}
+/* Video vertical dentro de una figura: se limita por altura y se centra,
+   en vez de estirarse a todo el ancho de la columna. */
+.shot .ph.is-portrait{max-width:min(100%,22rem);margin-inline:auto}
+.shot .ph.is-portrait + figcaption,
+.ph.is-portrait ~ figcaption{margin-inline:auto;text-align:center}
+.ph--wide{aspect-ratio:16/9}
+.ph--square{aspect-ratio:1/1}
+/* Etiqueta con el nombre de archivo esperado — desaparece al cargar */
+.ph::after{
+  content:attr(data-file);
+  position:absolute;inset:auto 0 0 0;
+  padding:.7rem .9rem;
+  font-family:var(--body);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--on-photo-faint);
+  border-top:1px solid var(--glass-line);
+  background:rgba(0,0,0,.3);
+  transition:opacity .4s var(--ease);
+}
+.ph img{
+  width:100%;height:100%;object-fit:cover;
+  opacity:0;
+  transform:scale(1.04);
+  transition:opacity .9s var(--ease), transform 1.1s var(--ease-out-soft), filter .7s var(--ease);
+}
+.ph.is-loaded img{opacity:1;transform:scale(1)}
+.ph__video{
+  position:absolute;inset:0;z-index:1;
+  width:100%;height:100%;object-fit:cover;
+  opacity:0;
+  transition:opacity .8s var(--ease), transform 1.1s var(--ease-out-soft), filter .7s var(--ease);
+}
+.ph.is-loaded:hover .ph__video{transform:scale(1.035);filter:saturate(1.08) brightness(1.05)}
+.ph.is-loaded::after{opacity:0}
+/* Hover: zoom muy sutil + ganancia leve de luz. Nunca un salto. */
+.ph.is-loaded:hover img{transform:scale(1.035);filter:saturate(1.08) brightness(1.05)}
+
+.shot figcaption{
+  margin-top:.9rem;
+  font-size:var(--step--1);
+  color:var(--on-photo-faint);
+  letter-spacing:.03em;
+  max-width:40ch;
+}
+
+/* Desbordes: la imagen se derrama fuera de su contenedor */
+.bleed-r{margin-right:clamp(-9rem,-6vw,-2rem)}
+.bleed-l{margin-left:clamp(-9rem,-6vw,-2rem)}
+.bleed-up{margin-top:clamp(-7rem,-5vw,-2rem)}
+.bleed-down{margin-bottom:clamp(-7rem,-5vw,-2rem)}
+@media (max-width:900px){
+  .bleed-r,.bleed-l{margin-inline:0}
+  .bleed-up,.bleed-down{margin-block:0}
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   BANDA DE VIDEO — a sangre completa y SIN desenfoque.
+   El video no va de fondo detrás del texto: va solo, nítido y ancho.
+   Es el material más fuerte del portafolio y se trata como tal.
+   ══════════════════════════════════════════════════════════════════ */
+.vband{margin:0;position:relative}
+.vband .ph{
+  /* El ancho tiene que ser definido ANTES del aspect-ratio; si no,
+     max-height encoge la caja entera en vez de recortar el video. */
+  width:100%;
+  border-radius:0;
+  border-left:0;border-right:0;
+  aspect-ratio:16/9;
+  max-height:88svh;
+}
+/* Vertical solo en teléfono de verdad, no en una ventana de escritorio angosta */
+@media (max-width:640px){.vband .ph{aspect-ratio:4/5}}
+.vband .ph::after{padding:1rem 1.25rem}
+/* El pie flota sobre la esquina inferior, en vidrio */
+.vband figcaption{
+  position:absolute;left:clamp(1rem,3vw,2.5rem);bottom:clamp(1rem,3vw,2.5rem);
+  margin:0;max-width:38ch;
+  padding:.85rem 1.25rem;
+  border-radius:16px;
+  color:var(--on-photo);
+  /* Más opaco que el resto del vidrio: estas leyendas caen sobre zonas
+     claras de la imagen y con el vidrio sutil el texto blanco se pierde. */
+  background:rgba(18,16,12,.66);
+  backdrop-filter:blur(var(--glass-blur)) saturate(1.3);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.3);
+  overflow:hidden;
+}
+.vband figcaption::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1.4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,.45));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+          mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+          mask-composite:exclude;
+  pointer-events:none;
+}
+/* Control de sonido/pausa, en píldora */
+.vband__btn{
+  position:absolute;right:clamp(1rem,3vw,2.5rem);bottom:clamp(1rem,3vw,2.5rem);
+  min-height:44px;padding:.7rem 1.2rem;
+  border-radius:999px;
+  font-size:var(--step--1);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--on-photo);
+  background:rgba(18,16,12,.66);
+  backdrop-filter:blur(var(--glass-blur));
+  -webkit-backdrop-filter:blur(var(--glass-blur));
+  border:1px solid var(--glass-line-hi);
+  cursor:pointer;
+  transition:background .3s var(--ease);
+}
+.vband__btn:hover{background:rgba(255,255,255,.16)}
+.vband__btn--snd{right:auto;left:50%;transform:translateX(-50%)}
+@media (max-width:640px){
+  .vband figcaption{position:static;margin:.75rem clamp(1rem,4vw,1.5rem) 0;max-width:none}
+  .vband__btn{bottom:auto;top:1rem;right:1rem}
+  .vband__btn--snd{left:auto;right:7.5rem;transform:none}
+}
+
+/* Capa de profundidad de campo detrás de un render enfocado */
+.depth{position:relative;isolation:isolate}
+.depth::before{
+  content:'';position:absolute;z-index:-1;
+  inset:-12% -10%;
+  background:var(--bgimg) center/cover no-repeat;
+  filter:blur(28px) saturate(.7);
+  opacity:.5;
+  border-radius:40px;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   HERO DE PROYECTO
+   ══════════════════════════════════════════════════════════════════ */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding-block:clamp(7rem,14vh,11rem) clamp(3rem,7vh,5rem);
+  position:relative;
+}
+.hero__index{
+  font-family:var(--display);font-style:italic;
+  font-size:var(--step-1);
+  color:var(--on-photo-faint);
+  margin-bottom:var(--s-2);
+}
+/* Decisión sobre la itálica: los 4 títulos de proyecto y el nombre van en
+   itálica completa —es el golpe de la referencia y a ese tamaño Instrument
+   Serif lo aguanta—. Los titulares de sección conservan la mezcla romana +
+   itálica, que es donde el énfasis por palabra sí aporta significado. */
+.hero__title{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:var(--step-4);
+  font-weight:400;
+  line-height:.86;
+  letter-spacing:-.045em;
+}
+.hero__sub{
+  margin-top:var(--s-2);
+  font-size:var(--step-1);
+  font-weight:300;
+  color:var(--on-photo-dim);
+  max-width:34ch;
+}
+.hero__desc{margin-top:var(--s-3);max-width:52ch}
+.hero__foot{
+  margin-top:var(--s-5);
+  display:flex;flex-wrap:wrap;gap:var(--s-4);
+  align-items:flex-end;justify-content:space-between;
+}
+
+/* Cifras animadas */
+.stats{display:flex;flex-wrap:wrap;gap:var(--s-4) var(--s-5)}
+.stat__num{
+  font-family:var(--display);
+  font-size:var(--step-2);
+  font-weight:500;
+  letter-spacing:-.03em;
+  line-height:1;
+  display:flex;align-items:baseline;gap:.12em;
+}
+.stat__unit{font-size:.46em;font-style:italic;opacity:.62;letter-spacing:0}
+.stat__label{
+  margin-top:.55rem;
+  /* Nunca por debajo de 12px: en versalitas y con tracking ancho, menos
+     de eso deja de leerse, y estos rótulos son los que explican la cifra. */
+  font-size:clamp(.75rem,.72rem + .1vw,.8rem);
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--on-photo-dim);
+  max-width:18ch;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   BLOQUES DE CONTENIDO
+   ══════════════════════════════════════════════════════════════════ */
+.split{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:var(--s-4);
+  align-items:center;
+}
+/* Se define el FINAL, no el inicio: así una clase .start-* posterior puede
+   fijar la columna de arranque sin colapsar el ancho a una sola pista. */
+.col-4{grid-column-end:span 4}
+.col-5{grid-column-end:span 5}
+.col-6{grid-column-end:span 6}
+.col-7{grid-column-end:span 7}
+.col-8{grid-column-end:span 8}
+.col-12{grid-column-end:span 12}
+.start-6{grid-column-start:6}
+.start-7{grid-column-start:7}
+.start-8{grid-column-start:8}
+.start-9{grid-column-start:9}
+@media (max-width:900px){
+  .split{grid-template-columns:1fr}
+  .col-4,.col-5,.col-6,.col-7,.col-8,.col-12{grid-column:1/-1}
+  .start-6,.start-7,.start-8,.start-9{grid-column-start:1}
+}
+
+.h-section{
+  font-family:var(--display);
+  font-size:var(--step-3);
+  line-height:1;
+  margin-bottom:var(--s-3);
+}
+.h-sub{
+  font-family:var(--display);
+  font-size:var(--step-2);
+  margin-bottom:var(--s-2);
+}
+
+/* Cita destacada */
+.quote{
+  margin:var(--s-5) 0;
+  font-family:var(--display);
+  font-style:italic;
+  font-size:var(--step-2);
+  line-height:1.24;
+  letter-spacing:-.02em;
+  color:var(--on-photo);
+  max-width:24ch;
+  position:relative;
+  padding-left:var(--s-3);
+}
+.quote::before{
+  content:'';position:absolute;left:0;top:.35em;bottom:.2em;width:1px;
+  background:linear-gradient(180deg,var(--on-photo),transparent);
+  opacity:.5;
+}
+.quote cite{
+  display:block;margin-top:var(--s-2);
+  font-family:var(--body);font-style:normal;
+  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--on-photo-faint);
+}
+
+/* Tabla de especificaciones */
+.spec{width:100%;border-collapse:collapse;font-size:var(--step--1)}
+.spec caption{
+  text-align:left;
+  font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--on-photo-faint);
+  padding-bottom:var(--s-2);
+}
+.spec th,.spec td{
+  text-align:left;
+  padding:.95rem 0;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  vertical-align:top;
+}
+.spec th{
+  font-weight:400;
+  color:var(--on-photo-dim);
+  width:44%;
+  padding-right:var(--s-2);
+}
+.spec td{color:var(--on-photo);font-variant-numeric:tabular-nums}
+.spec tr:last-child th,.spec tr:last-child td{border-bottom:0}
+
+/* Línea de proceso numerada */
+.process{counter-reset:step;margin-top:var(--s-3)}
+.process li{
+  counter-increment:step;
+  position:relative;
+  padding:1.15rem 0 1.15rem 4.2rem;
+  border-top:1px solid rgba(255,255,255,.1);
+  color:var(--on-photo-dim);
+}
+.process li:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+.process li::before{
+  content:counter(step,decimal-leading-zero);
+  position:absolute;left:0;top:1.15rem;
+  font-family:var(--display);font-style:italic;
+  font-size:1.05rem;
+  color:var(--on-photo-faint);
+  transition:color .4s var(--ease), transform .4s var(--ease-out-soft);
+}
+.process li:hover::before{color:var(--on-photo);transform:translateX(3px)}
+.process strong{font-weight:500;color:var(--on-photo)}
+
+/* Lista de datos / hallazgos */
+.facts li{
+  display:flex;gap:var(--s-3);align-items:baseline;
+  padding:1.1rem 0;
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+.facts b{
+  font-family:var(--display);font-weight:500;
+  font-size:var(--step-1);letter-spacing:-.02em;
+  flex:0 0 4.5em;
+  font-variant-numeric:tabular-nums;
+}
+.facts span{color:var(--on-photo-dim);font-size:var(--step--1);line-height:1.55}
+
+/* ══════════════════════════════════════════════════════════════════
+   DISTINCIÓN EN EL HERO
+   El reconocimiento no puede vivir solo al final de la sección, que es
+   donde la gente ya dejó de leer. Sube al hero, junto al título, con un
+   borde más brillante que el resto del vidrio y un halo que respira muy
+   lento para que el ojo lo encuentre sin que grite.
+   ══════════════════════════════════════════════════════════════════ */
+.laurel{
+  display:inline-flex;align-items:center;gap:.65rem;
+  margin-top:var(--s-3);
+  padding:.55rem 1.1rem .55rem .85rem;
+  border-radius:999px;
+  font-size:var(--step--1);
+  line-height:1.3;
+  color:var(--on-photo);
+  background:rgba(255,255,255,.11);
+  border:1px solid rgba(255,255,255,.42);
+  backdrop-filter:blur(24px) saturate(1.5);
+  -webkit-backdrop-filter:blur(24px) saturate(1.5);
+  box-shadow:0 0 26px -8px rgba(255,255,255,.3), inset 0 1px 0 rgba(255,255,255,.22);
+  animation:laurelGlow 6s ease-in-out infinite;
+}
+@keyframes laurelGlow{
+  0%,100%{box-shadow:0 0 26px -8px rgba(255,255,255,.3), inset 0 1px 0 rgba(255,255,255,.22)}
+  50%    {box-shadow:0 0 34px -6px rgba(255,255,255,.5), inset 0 1px 0 rgba(255,255,255,.3)}
+}
+.laurel svg{width:17px;height:17px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.4}
+.laurel b{font-weight:500;letter-spacing:.01em}
+.laurel time{
+  opacity:.62;font-variant-numeric:tabular-nums;letter-spacing:.06em;
+  padding-left:.65rem;border-left:1px solid rgba(255,255,255,.28);
+}
+@media (max-width:520px){
+  .laurel{font-size:.8rem;padding:.5rem .85rem .5rem .7rem;gap:.5rem}
+}
+
+/* Fecha dentro del bloque de reconocimiento del final */
+.award time{
+  display:inline-block;margin-left:.6rem;
+  font-size:.68rem;letter-spacing:.16em;
+  color:var(--on-photo-faint);
+  font-variant-numeric:tabular-nums;
+}
+
+/* Reconocimiento */
+.award{
+  display:flex;gap:var(--s-3);align-items:flex-start;
+  border-radius:20px;
+  padding:clamp(1.5rem,3vw,2.4rem);
+}
+.award__mark{
+  flex:0 0 auto;width:44px;height:44px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  border:1px solid var(--glass-line-hi);
+}
+.award__mark svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.2}
+.award h3{
+  font-family:var(--display);font-size:var(--step-1);margin-bottom:.5rem;
+}
+
+/* Tarjeta de persona (proyecto 04) */
+.persona{border-radius:20px;padding:clamp(1.4rem,2.6vw,2rem)}
+.persona h4{font-family:var(--display);font-size:var(--step-1);margin-bottom:.2rem}
+.persona .role{
+  font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--on-photo-dim);margin-bottom:var(--s-2);display:block;
+}
+.persona dl{margin:0;display:grid;gap:.8rem}
+.persona dt{
+  font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--on-photo-faint);
+}
+.persona dd{margin:.2rem 0 0;font-size:var(--step--1);color:var(--on-photo-dim)}
+
+/* ══════════════════════════════════════════════════════════════════
+   MICRO-ANIMACIONES POR PROYECTO  (easter eggs, no gritan)
+   Cada proyecto tiene UN detalle propio, lento y continuo.
+   ══════════════════════════════════════════════════════════════════ */
+.motif{
+  position:absolute;pointer-events:none;z-index:0;
+  color:var(--on-photo);
+}
+
+/* 01 · Zyphra — corrientes helicoidales de viento */
+.motif--wind{
+  top:18%;right:-4%;width:min(46vw,560px);opacity:.3;
+}
+.motif--wind path{
+  fill:none;stroke:currentColor;stroke-width:.7;
+  stroke-dasharray:120 340;
+  animation:windflow 11s linear infinite;
+}
+.motif--wind path:nth-child(2){animation-duration:14s;animation-delay:-3s;opacity:.7}
+.motif--wind path:nth-child(3){animation-duration:17s;animation-delay:-7s;opacity:.45}
+@keyframes windflow{to{stroke-dashoffset:-460}}
+
+/* 02 · Ámbar — destello que recorre el acrílico grafado */
+.motif--glint{
+  top:30%;left:-6%;width:min(40vw,460px);aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.2), transparent 62%);
+  animation:breathGlow 9s var(--ease) infinite;
+}
+@keyframes breathGlow{
+  0%,100%{opacity:.32;transform:scale(1)}
+  50%    {opacity:.62;transform:scale(1.12)}
+}
+.glint-sweep{position:relative;overflow:hidden}
+.glint-sweep::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.16) 48%,transparent 58%);
+  transform:translateX(-120%);
+  animation:sweep 7s var(--ease) infinite;
+}
+@keyframes sweep{0%,62%{transform:translateX(-120%)}88%,100%{transform:translateX(120%)}}
+
+/* 03 · Tokio — líneas de velocidad con vibración leve */
+.motif--speed{
+  top:24%;right:0;width:min(38vw,440px);height:180px;opacity:.36;
+  display:flex;flex-direction:column;gap:14px;justify-content:center;
+}
+.motif--speed i{
+  display:block;height:1px;
+  background:linear-gradient(90deg,transparent,currentColor);
+  transform-origin:right center;
+  animation:dash 3.4s var(--ease) infinite;
+}
+.motif--speed i:nth-child(1){width:70%;animation-delay:0s}
+.motif--speed i:nth-child(2){width:100%;animation-delay:.25s}
+.motif--speed i:nth-child(3){width:52%;animation-delay:.5s}
+.motif--speed i:nth-child(4){width:84%;animation-delay:.15s}
+.motif--speed i:nth-child(5){width:40%;animation-delay:.4s}
+@keyframes dash{
+  0%,100%{transform:scaleX(.35);opacity:.25}
+  45%    {transform:scaleX(1);opacity:.75}
+}
+
+/* 04 · Fondo Familiar — forma orgánica que respira */
+.motif--breathe{
+  bottom:12%;left:-8%;width:min(44vw,520px);aspect-ratio:1;
+  border:1px solid currentColor;opacity:.22;
+  border-radius:56% 44% 47% 53% / 50% 55% 45% 50%;
+  animation:breatheMorph 16s ease-in-out infinite;
+}
+@keyframes breatheMorph{
+  0%,100%{border-radius:56% 44% 47% 53% / 50% 55% 45% 50%;transform:scale(1) rotate(0deg)}
+  33%    {border-radius:44% 56% 58% 42% / 58% 44% 56% 42%;transform:scale(1.05) rotate(4deg)}
+  66%    {border-radius:52% 48% 42% 58% / 44% 56% 44% 56%;transform:scale(.97) rotate(-3deg)}
+}
+
+/* 05 · Concho — diafragma de cámara que respira, por la cámara y el rollo */
+.motif--shutter{
+  top:22%;right:-3%;width:min(34vw,400px);aspect-ratio:1;opacity:.24;
+}
+.motif--shutter svg{width:100%;height:100%;overflow:visible}
+.motif--shutter g{
+  transform-origin:50% 50%;
+  animation:iris 14s ease-in-out infinite;
+}
+.motif--shutter path{fill:none;stroke:currentColor;stroke-width:1.1}
+.motif--shutter circle{fill:none;stroke:currentColor;stroke-width:.7;opacity:.55}
+@keyframes iris{
+  0%,100%{transform:rotate(0deg) scale(1)}
+  50%    {transform:rotate(40deg) scale(.86)}
+}
+
+@media (max-width:760px){.motif{opacity:.18!important}}
+
+/* ══════════════════════════════════════════════════════════════════
+   SCROLL REVEAL — fade + desplazamiento, con delays escalonados
+   ══════════════════════════════════════════════════════════════════ */
+[data-reveal]{
+  opacity:0;
+  transform:translateY(20px);
+  filter:blur(10px);
+  transition:opacity .8s var(--ease-out-soft),
+             transform .8s var(--ease-out-soft),
+             filter .8s var(--ease-out-soft);
+}
+[data-reveal].is-in{opacity:1;transform:none;filter:blur(0px)}
+
+/* Titulares palabra por palabra: cada una entra desenfocada y se asienta */
+.blur-words .w{display:inline-block;will-change:filter,opacity,transform}
+.blur-words:not(.is-in) .w{opacity:0;filter:blur(10px);transform:translateY(.45em)}
+.blur-words.is-in .w{
+  opacity:1;filter:blur(0px);transform:none;
+  transition:opacity .7s var(--ease-out-soft),
+             filter .7s var(--ease-out-soft),
+             transform .7s var(--ease-out-soft);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   CURSOR — halo que reacciona al contenido
+   ══════════════════════════════════════════════════════════════════ */
+.halo{
+  position:fixed;top:0;left:0;z-index:80;
+  width:34px;height:34px;margin:-17px 0 0 -17px;
+  border-radius:50%;
+  border:1px solid var(--on-photo);
+  opacity:0;
+  pointer-events:none;
+  mix-blend-mode:difference;
+  transition:width .38s var(--ease-out-soft),height .38s var(--ease-out-soft),
+             margin .38s var(--ease-out-soft),opacity .3s var(--ease),
+             background .38s var(--ease),border-color .38s var(--ease);
+}
+.halo.is-on{opacity:.75}
+.halo.on-media{width:88px;height:88px;margin:-44px 0 0 -44px;background:rgba(255,255,255,.06);opacity:.9}
+.halo.on-text{width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--on-photo);opacity:.9}
+/* Solo punteros finos: en táctil no aparece nunca */
+@media (hover:none),(pointer:coarse){.halo{display:none}}
+
+/* ══════════════════════════════════════════════════════════════════
+   INTRO + CONTACTO
+   ══════════════════════════════════════════════════════════════════ */
+.intro{
+  min-height:100svh;
+  display:grid;
+  justify-items:center;
+  align-content:safe center;   /* 'safe' evita que el contenido alto se corte arriba */
+  text-align:center;
+  padding-block:clamp(7rem,15vh,10rem) var(--s-5);
+}
+.intro__name{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:var(--step-4);
+  line-height:.9;letter-spacing:-.05em;
+}
+.intro__meta{
+  margin-top:var(--s-3);
+  display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:center;
+  font-size:var(--step--1);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--on-photo-faint);
+}
+.intro__scroll{
+  margin-top:var(--s-6);
+  display:inline-flex;flex-direction:column;align-items:center;gap:.9rem;
+  font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--on-photo-faint);
+}
+.intro__scroll span{
+  display:block;width:1px;height:52px;
+  background:linear-gradient(180deg,var(--on-photo),transparent);
+  animation:drop 2.6s var(--ease) infinite;
+  transform-origin:top;
+}
+@keyframes drop{0%,100%{transform:scaleY(.4);opacity:.35}50%{transform:scaleY(1);opacity:.9}}
+
+.index-list{margin-top:var(--s-6);display:grid;gap:0;text-align:left;width:min(100%,720px)}
+.index-list a{
+  display:flex;align-items:baseline;gap:var(--s-3);
+  padding:1.15rem 0;
+  border-top:1px solid rgba(255,255,255,.1);
+  color:var(--on-photo-dim);
+  transition:color .4s var(--ease),padding-left .5s var(--ease-out-soft);
+}
+.index-list a:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+.index-list a:hover{color:var(--on-photo);padding-left:.85rem}
+.index-list .n{font-family:var(--display);font-style:italic;font-size:.9rem;opacity:.55}
+.index-list .t{font-family:var(--display);font-size:var(--step-1);flex:1}
+.index-list .k{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+@media(max-width:640px){.index-list .k{display:none}}
+
+.contact{padding-block:var(--s-7) var(--s-5);text-align:center}
+.contact__big{
+  font-family:var(--display);
+  font-size:var(--step-3);
+  line-height:1.02;
+  max-width:18ch;margin-inline:auto;
+}
+.contact__links{
+  margin-top:var(--s-4);
+  display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;
+}
+.colophon{
+  margin-top:var(--s-6);
+  display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;
+  font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--on-photo-faint);
+  border-top:1px solid rgba(255,255,255,.09);
+  padding-top:var(--s-3);
+}
+
+/* Separador entre escenas: no un borde duro, una respiración */
+.scene-break{height:var(--s-6)}
+
+/* ══════════════════════════════════════════════════════════════════
+   PREFERS-REDUCED-MOTION
+   Se apaga todo lo decorativo. La navegación sigue funcionando.
+   ══════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+  }
+  /* El filter también se anula: sin esto el contenido se quedaba
+     con blur(10px) permanente si el JS no llegaba a correr. */
+  [data-reveal]{opacity:1!important;transform:none!important;filter:none!important}
+  .blur-words .w{opacity:1!important;filter:none!important;transform:none!important}
+  .halo{display:none}
+  .motif{display:none}
+  .scene__layer--blur{filter:none}
+  /* La escena clara conserva el oscurecido aunque se quite el desenfoque:
+     si no, la lámina blanca de Comfama deja el texto blanco ilegible. */
+  .scene__layer--light{filter:brightness(.34) saturate(.7)}
+  .ph img{opacity:1;transform:none}
+  .ph__video{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#contenido">Skip to content</a>
+
+<!-- ═══ LIENZO DE ESCENA: fondos fotográficos con crossfade ═══ -->
+<div class="scene" aria-hidden="true">
+  <div class="scene__layers" id="sceneLayers"></div>
+  <div class="scene__scrim"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="halo" id="halo" aria-hidden="true"></div>
+
+<!-- ═══ NAVEGACIÓN ═══ -->
+<nav class="nav" aria-label="Project navigation">
+  <span class="nav__progress" id="navProgress" aria-hidden="true"></span>
+  <a class="nav__link nav__home" href="#intro"><span class="nav__name">MJO</span></a>
+  <a class="nav__link" href="#zyphra"><span class="nav__num">01</span><span class="nav__name">Zyphra</span></a>
+  <a class="nav__link" href="#ambar"><span class="nav__num">02</span><span class="nav__name">Ámbar</span></a>
+  <a class="nav__link" href="#tokio"><span class="nav__num">03</span><span class="nav__name">Tokio</span></a>
+  <a class="nav__link" href="#fondo"><span class="nav__num">04</span><span class="nav__name">Family Fund</span></a>
+  <a class="nav__link" href="#concho"><span class="nav__num">05</span><span class="nav__name">Concho</span></a>
+  <a class="nav__link nav__lang" href="../" hreflang="es" lang="es" aria-label="Ver en español">ES</a>
+</nav>
+
+<main id="contenido">
+
+<!-- ══════════════════════════════════════════════════════════════
+     INTRO
+     ══════════════════════════════════════════════════════════════ -->
+<section class="section intro" id="intro" data-scene data-bg="../media/00-general/intro.jpg" data-bg-video="../media/00-general/intro.mp4">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Portfolio · 2026</p>
+    <h1 class="intro__name" data-reveal>María José <em>Otálvaro</em></h1>
+    <div class="intro__meta" data-reveal>
+      <span>Product Design Engineering</span>
+      <span>Design Management concentration</span>
+      <span>Universidad EAFIT · Colombia</span>
+    </div>
+    <p class="lede" data-reveal style="max-width:54ch;margin:var(--s-4) auto 0">
+      Product Design Engineering student at EAFIT, with a concentration in
+      <em>Design Management</em>: not only how a product looks and works, but how it
+      gets decided, documented and carried through to production.
+    </p>
+    <p class="lede" data-reveal style="max-width:54ch;margin:var(--s-3) auto 0">
+      I have worked on a number of projects during my degree. These are the five I find
+      most significant, chosen to cover <em>different fields</em>: product, engineering,
+      service and representation.
+    </p>
+
+    <ul class="index-list" data-reveal>
+      <li><a href="#zyphra"><span class="n">01</span><span class="t">Zyphra</span><span class="k">Wind turbine · Enel Green Power</span></a></li>
+      <li><a href="#ambar"><span class="n">02</span><span class="t">Ámbar</span><span class="k">Bioinspired lamp</span></a></li>
+      <li><a href="#tokio"><span class="n">03</span><span class="t">Tokio</span><span class="k">Electric go-kart</span></a></li>
+      <li><a href="#fondo"><span class="n">04</span><span class="t">Conscious Family Fund</span><span class="k">UX/UI service · Comfama</span></a></li>
+      <li><a href="#concho"><span class="n">05</span><span class="t">Concho</span><span class="k">7:1 scale minifigure</span></a></li>
+    </ul>
+
+    <p class="intro__scroll" aria-hidden="true">Scroll<span></span></p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     01 · ZYPHRA
+     ══════════════════════════════════════════════════════════════ -->
+<section id="zyphra" data-scene data-bg="../media/01-zyphra/hero.jpg" data-bg-video="../media/01-zyphra/fondo.mp4" style="--tint:var(--p1-tint)">
+
+  <!-- Detalle animado propio: corrientes de viento -->
+  <svg class="motif motif--wind" viewBox="0 0 600 400" aria-hidden="true">
+    <path d="M-20,120 C120,40 240,200 380,120 C480,64 540,150 620,110"/>
+    <path d="M-20,200 C130,120 250,280 390,196 C490,142 550,224 620,186"/>
+    <path d="M-20,282 C140,206 260,356 400,272 C500,220 560,300 620,266"/>
+  </svg>
+
+  <!-- HERO -->
+  <div class="section hero" style="padding-top:clamp(8rem,16vh,12rem)">
+    <div class="wrap">
+      <p class="hero__index" data-reveal>01 — <span style="font-style:normal;font-family:var(--body);font-size:.72em;letter-spacing:.18em;text-transform:uppercase">Enel Green Power · WinDesign</span></p>
+      <h2 class="hero__title" data-reveal>Zyphra</h2>
+      <p class="hero__sub" data-reveal>Wind turbine redesign — <em>phase 2 finalist</em> in an international competition.</p>
+      <p data-reveal>
+        <span class="laurel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5 7 22l5-2.6L17 22l-1.5-7.5"/></svg>
+          <b>Phase 2 Finalist · WinDesign</b>
+          <time datetime="2026">2026</time>
+        </span>
+      </p>
+      <p class="body-copy hero__desc" data-reveal>
+        A sculptural shell that wraps the turbine rather than hiding it, turning it into a
+        <em>landmark</em>. Bio-inspired geometries that evoke wind currents, without touching
+        the blades or the aerodynamics of the system.
+      </p>
+
+      <div class="hero__foot">
+        <ul class="stats" data-reveal>
+          <li class="stat">
+            <p class="stat__num"><span data-count="40">0</span><span class="stat__unit">m</span></p>
+            <p class="stat__label">Shell height</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="99.1" data-dec="1">0</span><span class="stat__unit">%</span></p>
+            <p class="stat__label">Recyclability index</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="10.2" data-dec="1">0</span><span class="stat__unit">%</span></p>
+            <p class="stat__label">Added weight</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="4">0</span><span class="stat__unit">mód.</span></p>
+            <p class="stat__label">Prefabricated mast</p>
+          </li>
+        </ul>
+        <a class="pill" href="#zyphra-reto" data-magnetic data-reveal>See project <span class="pill__dot"></span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BANDA DE VIDEO -->
+  <figure class="vband" data-reveal>
+    <div class="ph" data-file="../media/01-zyphra/video.mp4" data-video="../media/01-zyphra/video.mp4" data-poster="../media/01-zyphra/hero.jpg"></div>
+    <figcaption>Zyphra in motion — process and proposal.</figcaption>
+  </figure>
+
+  <!-- EL RETO -->
+  <div class="section" id="zyphra-reto">
+    <div class="wrap split">
+      <div class="col-6" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">The brief</p>
+        <h3 class="h-section">Puglia did not want<br>more <em>industrial</em> towers</h3>
+        <p class="body-copy">
+          Enel Green Power launched WinDesign, an international competition to rethink wind
+          turbine design: proposals that were efficient, sustainable, and that would
+          <em>hold a conversation</em> with the landscape they stand in.
+        </p>
+        <p class="body-copy">
+          The case study was Puglia, Italy. Century-old olive groves, vineyards and red earth
+          facing the Mediterranean — a landscape that is local identity, where communities read
+          conventional turbines as structures that break that harmony.
+        </p>
+      </div>
+      <figure class="shot col-6 bleed-r depth" data-reveal style="--bgimg:url('../media/01-zyphra/reto.jpg')">
+        <div class="ph ph--wide" data-file="../media/01-zyphra/reto.jpg">
+          <img src="../media/01-zyphra/reto.jpg" alt="Detail of the base of the Zyphra shell with a person for scale, showing the perforated skin" loading="lazy">
+        </div>
+        <figcaption>The shell at the foot of the tower — a person for scale.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- CONCEPTO -->
+  <div class="section">
+    <div class="wrap split">
+      <figure class="shot col-7 bleed-l depth" data-reveal style="--bgimg:url('../media/01-zyphra/render.jpg')">
+        <div class="ph ph--wide" data-file="../media/01-zyphra/render.jpg">
+          <img src="../media/01-zyphra/render.jpg" alt="Render of the sculptural Zyphra shell applied to a wind turbine" loading="lazy">
+        </div>
+        <figcaption>Before/after render — fields in Apulia and Partanna, Sicily.</figcaption>
+      </figure>
+      <div class="col-5" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">The concept</p>
+        <h3 class="h-sub">Lines that evoke<br><em>wind</em> currents</h3>
+        <p class="body-copy">
+          Flowing lines, helical twists, metaphors of <em>feathers and wings</em>. The formal
+          language drew on references close to home: Medellín's Christmas lighting —inner structure
+          plus outer skin— and the sculpture <em>El Vencedor</em>.
+        </p>
+        <blockquote class="quote">
+          The idea was never to hide the turbine, but to <em>turn it into</em> a landmark.
+          <cite>Zyphra · concept statement</cite>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+
+  <!-- INGENIERÍA -->
+  <div class="section">
+    <div class="wrap split" style="align-items:start">
+      <div class="col-5" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">Engineering and feasibility</p>
+        <h3 class="h-sub">A36 steel, recycled<br>aluminium and <em>GFRP</em></h3>
+        <p class="body-copy">
+          Circular tube was chosen because it keeps a constant moment of inertia regardless of
+          wind direction. The mast splits into 4 prefabricated modules with bolted anchoring:
+          <em>dry assembly</em>, no welding on site.
+        </p>
+        <p class="body-copy">
+          Life cycle assessment showed an environmental impact increase under 12% compared to a
+          standard turbine — and it comes mostly from the steel and transport, not the shell.
+        </p>
+      </div>
+      <div class="col-7 start-6 card glass" data-reveal>
+        <table class="spec">
+          <caption>Technical specifications</caption>
+          <tbody>
+            <tr><th scope="row">Shell height</th><td>40 m</td></tr>
+            <tr><th scope="row">Inner structure</th><td>A36 steel circular tube, Ø 6"</td></tr>
+            <tr><th scope="row">Modularity</th><td>4 prefabricated modules · bolted anchoring</td></tr>
+            <tr><th scope="row">Secondary structure</th><td>Recycled 6061-T6 aluminium — CNC, extrusion, rolling</td></tr>
+            <tr><th scope="row">Sculptural skin</th><td>GFRP with bio/recycled resins — vacuum infusion or RTM</td></tr>
+            <tr><th scope="row">Finish</th><td>Polyurethane or gelcoat with UV protection</td></tr>
+            <tr><th scope="row">Standards</th><td>Eurocode EN 1991-1-4 (Italian annex) · IEC 61400-6</td></tr>
+            <tr><th scope="row">Horizontal shear</th><td>52–55% of the allowable limit</td></tr>
+            <tr><th scope="row">Overturning and torsion moments</th><td>12–18% of the allowable limit</td></tr>
+            <tr><th scope="row">Recyclability</th><td>99.1% (openLCA · ReCiPe 2016 · ecoinvent)</td></tr>
+            <tr><th scope="row">Cost per turbine</th><td>USD 83,000 – 179,000 · 2–6% over a standard turbine</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESO -->
+  <div class="section">
+    <div class="wrap split" style="align-items:start">
+      <div class="col-7" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">Implementation</p>
+        <h3 class="h-sub">From idea to<br><em>scale-up</em></h3>
+        <p class="body-copy">
+          A five-phase plan, from research and concept design (0–3 months) to commercial
+          scale-up (2+ years). Before arriving at Zyphra we discarded other formal routes:
+          a vertical garden, mushroom-shaped towers and <em>street furniture</em>.
+        </p>
+      </div>
+      <figure class="shot col-4 start-9 bleed-r" data-reveal>
+        <div class="ph ph--square" data-file="../media/01-zyphra/parque.mp4" data-video="../media/01-zyphra/parque.mp4" data-poster="../media/01-zyphra/render.jpg"></div>
+        <figcaption>The full wind farm with the shell applied.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- RECONOCIMIENTO -->
+  <div class="section" style="padding-bottom:var(--s-7)">
+    <div class="wrap split" style="align-items:center">
+      <div class="award glass col-7" data-reveal>
+        <span class="award__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5 7 22l5-2.6L17 22l-1.5-7.5"/></svg>
+        </span>
+        <div>
+          <p class="eyebrow" style="margin-bottom:.6rem">Recognition</p>
+          <h3>Phase 2 Finalist · WinDesign <time datetime="2026">2026</time></h3>
+          <p class="body-copy">
+            Our proposal was selected for the second phase of the competition, which took us to
+            <em>Rome</em> to present alongside internationally recognised design firms.
+          </p>
+        </div>
+      </div>
+      <figure class="shot col-4 start-9 bleed-r" data-reveal>
+        <div class="ph ph--tall" data-file="../media/01-zyphra/roma.jpg">
+          <img src="../media/01-zyphra/roma.jpg" alt="María José Otálvaro next to the physical Zyphra model at the Rome presentation" loading="lazy">
+        </div>
+        <figcaption>Rome — phase 2 presentation with the physical model.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     02 · ÁMBAR
+     ══════════════════════════════════════════════════════════════ -->
+<section id="ambar" data-scene data-bg="../media/02-ambar/hero.jpg" data-bg-video="../media/02-ambar/fondo.mp4" style="--tint:var(--p2-tint)">
+
+  <!-- Detalle animado propio: luz reflejada en el acrílico -->
+  <div class="motif motif--glint" aria-hidden="true"></div>
+
+  <div class="section hero" style="padding-top:clamp(8rem,16vh,12rem)">
+    <div class="wrap">
+      <p class="hero__index" data-reveal>02 — <span style="font-style:normal;font-family:var(--body);font-size:.72em;letter-spacing:.18em;text-transform:uppercase">Bioinspired design course</span></p>
+      <h2 class="hero__title" data-reveal>Ámbar</h2>
+      <p class="hero__sub" data-reveal>A lamp bioinspired by <em>Pistia stratiotes</em>.</p>
+      <p class="body-copy hero__desc" data-reveal>
+        Two thermoformed acrylic cylinders with an engraved surface. The warm light inside
+        reflects through the engraving; above, the water lettuce floats in its own vessel.
+        The living plant is <em>part of the object</em>, not decoration around it.
+      </p>
+
+      <div class="hero__foot">
+        <ul class="stats" data-reveal>
+          <li class="stat">
+            <p class="stat__num"><span data-count="200">0</span><span class="stat__unit">mm Ø</span></p>
+            <p class="stat__label">Upper base</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="177.5" data-dec="1">0</span><span class="stat__unit">mm</span></p>
+            <p class="stat__label">Engraved band</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="2">0</span><span class="stat__unit">recip.</span></p>
+            <p class="stat__label">Stacked cylinders</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="15">0</span><span class="stat__unit">cm</span></p>
+            <p class="stat__label">Pistia rosette</p>
+          </li>
+        </ul>
+        <a class="pill" href="#ambar-reto" data-magnetic data-reveal>See project <span class="pill__dot"></span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- EL RETO -->
+  <div class="section" id="ambar-reto">
+    <div class="wrap split">
+      <figure class="shot col-6 bleed-l depth" data-reveal style="--bgimg:url('../media/02-ambar/planta.jpg')">
+        <div class="ph" data-file="../media/02-ambar/planta.jpg">
+          <img src="../media/02-ambar/planta.jpg" alt="Pistia stratiotes, or water lettuce, rosette leaves with trichomes" loading="lazy">
+        </div>
+        <figcaption>Pistia stratiotes — assigned at random as the starting point.</figcaption>
+      </figure>
+      <div class="col-5 start-8" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">The brief</p>
+        <h3 class="h-section"><em>Pistia stratiotes</em><br>as a starting point</h3>
+        <p class="body-copy">
+          A bioinspired design exercise: each student was assigned a plant as the formal and
+          conceptual starting point for a lamp. Mine was <em>Pistia stratiotes</em>, or water
+          lettuce, a floating aquatic plant with leaves arranged in a rosette.
+        </p>
+        <p class="body-copy">
+          What makes it striking are the <em>trichomes</em> on its leaves, which produce
+          shifting highlights under light. That defined the whole piece.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCEPTO -->
+  <div class="section">
+    <div class="wrap split">
+      <div class="col-5" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">The concept</p>
+        <h3 class="h-sub">The light comes out<br>through the <em>engraving</em></h3>
+        <p class="body-copy">
+          The warm light inside reflects through the engraved surface, reproducing the behaviour
+          of the trichomes. Above, the plant floats visible through the clear acrylic.
+        </p>
+        <blockquote class="quote">
+          The acrylic does more than add elegance: it gives a <em>clear view</em> of the aquatic growth.
+          <cite>Ámbar · project catalogue</cite>
+        </blockquote>
+      </div>
+      <figure class="shot col-7 bleed-r glint-sweep depth" data-reveal style="--bgimg:url('../media/02-ambar/producto.jpg')">
+        <div class="ph ph--tall" data-file="../media/02-ambar/producto.jpg">
+          <img src="../media/02-ambar/producto.jpg" alt="The finished Ámbar lamp outdoors, water lettuce floating above the engraved acrylic body" loading="lazy">
+        </div>
+        <figcaption>Final piece — thermoformed acrylic, the engraved band and the living plant above.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- CÓMO FUNCIONA + SPECS -->
+  <div class="section">
+    <div class="wrap split" style="align-items:start">
+      <div class="col-6" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-3)">How it works</p>
+        <ol class="process" style="margin-top:0">
+          <li><strong>Upper cylinder</strong> — the plant and the water, visible through the acrylic.</li>
+          <li><strong>Lower cylinder</strong> — circuit, photovoltaic solar panel and LEDs.</li>
+          <li><strong>Access</strong> — the upper cylinder lifts off to recharge the panel and make repairs without dismantling the piece.</li>
+        </ol>
+        <figure class="shot" data-reveal style="margin-top:var(--s-3)">
+          <div class="ph ph--wide" data-file="../media/02-ambar/mesa.jpg">
+            <img src="../media/02-ambar/mesa.jpg" alt="Top view of the lamp on a mirrored tray, with the plant floating in the upper cylinder" loading="lazy">
+          </div>
+        </figure>
+      </div>
+      <div class="col-5 start-8" data-reveal>
+        <table class="spec">
+          <caption>Technical specifications</caption>
+          <thead>
+            <tr><th scope="col">Part</th><td><strong style="font-weight:500">Dimension</strong></td></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Upper base</th><td>Ø 200 · 197 mm, height 30 mm</td></tr>
+            <tr><th scope="row">Engraved band</th><td>R 90 · R 15, length 177.5 mm</td></tr>
+            <tr><th scope="row">Lower body</th><td>Ø 150 · 147 mm, height 60 mm</td></tr>
+            <tr><th scope="row">Material</th><td>Thermoformed acrylic</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESO -->
+  <div class="section" style="padding-bottom:var(--s-7)">
+    <div class="wrap split" style="align-items:start">
+      <figure class="shot col-5 bleed-l" data-reveal>
+        <div class="ph ph--tall" data-file="../media/02-ambar/noche.jpg">
+          <img src="../media/02-ambar/noche.jpg" alt="The Ámbar lamp held in hand, lit, outdoors at night" loading="lazy">
+        </div>
+        <figcaption>The piece lit — light escaping through the engraved acrylic.</figcaption>
+      </figure>
+      <div class="col-6 start-7" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">Process</p>
+        <h3 class="h-sub">Five steps of the<br><em>process</em></h3>
+        <ol class="process">
+          <li><strong>Botanical study</strong> — Pistia morphology and its behaviour under light.</li>
+          <li><strong>Formal exploration</strong> — silhouette sketches and two-cylinder geometry.</li>
+          <li><strong>1:1 model</strong> in industrial cardboard — proportion, cut and curvature.</li>
+          <li><strong>Technical drawings</strong> with dimensions for every part.</li>
+          <li><strong>3D modelling and final piece</strong> in thermoformed acrylic.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     03 · TOKIO
+     ══════════════════════════════════════════════════════════════ -->
+<section id="tokio" data-scene data-bg="../media/03-tokio/hero.jpg" data-bg-video="../media/03-tokio/fondo.mp4" style="--tint:var(--p3-tint)">
+
+  <!-- Detalle animado propio: líneas de velocidad -->
+  <div class="motif motif--speed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="section hero" style="padding-top:clamp(8rem,16vh,12rem)">
+    <div class="wrap">
+      <p class="hero__index" data-reveal>03 — <span style="font-style:normal;font-family:var(--body);font-size:.72em;letter-spacing:.18em;text-transform:uppercase">University project · EAFIT</span></p>
+      <h2 class="hero__title" data-reveal>Tokio</h2>
+      <p class="hero__sub" data-reveal>Electric racing go-kart. We <em>won</em> both speed and turning radius.</p>
+      <p data-reveal>
+        <span class="laurel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5 7 22l5-2.6L17 22l-1.5-7.5"/></svg>
+          <b>Best Project 5</b>
+          <time datetime="2025">2025-1</time>
+        </span>
+      </p>
+      <p class="body-copy hero__desc" data-reveal>
+        This was not a styling exercise: it was a vehicle that had to actually roll, turn and
+        race, while staying comfortable for <em>any</em> driver who got in. Designed and built
+        from scratch at the university.
+      </p>
+
+      <div class="hero__foot">
+        <ul class="stats" data-reveal>
+          <li class="stat">
+            <p class="stat__num"><span data-count="60">0</span><span class="stat__unit">km/h</span></p>
+            <p class="stat__label">Top speed</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="1.60" data-dec="2">0</span><span class="stat__unit">m</span></p>
+            <p class="stat__label">Overall length</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="50">0</span><span class="stat__unit">kg</span></p>
+            <p class="stat__label">Approximate weight</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="1">0</span><span class="stat__unit">m</span></p>
+            <p class="stat__label">Turning radius</p>
+          </li>
+        </ul>
+        <a class="pill" href="#tokio-reto" data-magnetic data-reveal>See project <span class="pill__dot"></span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BANDA DE VIDEO -->
+  <figure class="vband" data-reveal>
+    <div class="ph" data-file="../media/03-tokio/video.mp4" data-video="../media/03-tokio/video.mp4" data-poster="../media/03-tokio/render.jpg"></div>
+    <figcaption>Tokio running — 60 km/h with a one-metre turning radius.</figcaption>
+  </figure>
+
+  <!-- EL RETO -->
+  <div class="section" id="tokio-reto">
+    <div class="wrap split">
+      <div class="col-6" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">The brief</p>
+        <h3 class="h-section">It had to roll,<br>turn and <em>race</em></h3>
+        <p class="body-copy">
+          Design and build a working electric racing go-kart from scratch: 3D modelling,
+          engineering calculations, ergonomic design, tube manufacturing, assembly and paint —
+          all developed at the university, start to finish.
+        </p>
+        <p class="body-copy">
+          The result combined two things that usually exclude each other: <em>speed</em> and
+          <em>manoeuvrability</em>. 60 km/h with a one-metre turning radius.
+        </p>
+        <p class="eyebrow" style="margin:var(--s-4) 0 var(--s-2)">My role</p>
+        <p class="body-copy">
+          A team of 9. My work focused on the <em>steering system</em>, ergonomic design,
+          manufacturing, and the final paint and finish.
+        </p>
+        <figure class="shot" data-reveal style="margin-top:var(--s-4)">
+          <div class="ph ph--wide" data-file="../media/03-tokio/render.jpg">
+            <img src="../media/03-tokio/render.jpg" alt="Render of the Tokio kart on wet asphalt, with Red Bull, tkyo and MINCA livery on the seat back" loading="lazy">
+          </div>
+          <figcaption>Final render with the team livery.</figcaption>
+        </figure>
+        <figure class="shot" data-reveal style="margin-top:var(--s-3)">
+          <div class="ph" data-file="../media/03-tokio/equipo.mp4" data-video="../media/03-tokio/equipo.mp4" data-poster="../media/03-tokio/kart.jpg"></div>
+          <figcaption>The team and the finished kart.</figcaption>
+        </figure>
+      </div>
+      <figure class="shot col-6 bleed-r depth" data-reveal style="--bgimg:url('../media/03-tokio/kart.jpg')">
+        <div class="ph ph--wide" data-file="../media/03-tokio/kart.jpg">
+          <img src="../media/03-tokio/kart.jpg" alt="The finished Tokio electric go-kart, black chassis with red details" loading="lazy">
+        </div>
+        <figcaption>The finished kart — tube chassis, steering and final finish.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- ERGONOMÍA + SPECS -->
+  <div class="section">
+    <div class="wrap split" style="align-items:start">
+      <div class="col-6" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">Ergonomics</p>
+        <h3 class="h-sub">Adjustable from <em>1.50</em><br>to <em>1.90</em> m</h3>
+        <p class="body-copy">
+          An adjustable design so that drivers between 1.50 m and 1.90 m tall would be comfortable
+          at the wheel. A wide range that meant solving seat position, pedals and steering reach for
+          <em>two anthropometric extremes</em> at once.
+        </p>
+        <figure class="shot" data-reveal style="margin-top:var(--s-4)">
+          <div class="ph ph--square" data-file="../media/03-tokio/ergonomia.jpg">
+            <img src="../media/03-tokio/ergonomia.jpg" alt="Four views of the ergonomic study with a mannequin seated in the kart: side, front, top and rear" loading="lazy">
+          </div>
+          <figcaption>Posture study — four views of the mannequin on the chassis.</figcaption>
+        </figure>
+      </div>
+      <div class="col-5 start-8 card glass" data-reveal>
+        <table class="spec">
+          <caption>Specifications</caption>
+          <tbody>
+            <tr><th scope="row">Length</th><td>1.60 m</td></tr>
+            <tr><th scope="row">Weight</th><td>≈ 50 kg</td></tr>
+            <tr><th scope="row">Top speed</th><td>60 km/h</td></tr>
+            <tr><th scope="row">Turning radius</th><td>1 m</td></tr>
+            <tr><th scope="row">Powertrain</th><td>Electric</td></tr>
+            <tr><th scope="row">Anthropometric range</th><td>1.50 – 1.90 m</td></tr>
+            <tr><th scope="row">Chassis</th><td>Bent and welded steel tube</td></tr>
+            <tr><th scope="row">Team</th><td>9 people</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESO -->
+  <div class="section">
+    <div class="wrap split" style="align-items:start">
+      <div class="col-5">
+        <figure class="shot" data-reveal>
+          <div class="ph ph--plano" style="aspect-ratio:563/644" data-file="../media/03-tokio/planos.jpg">
+            <img src="../media/03-tokio/planos.jpg" alt="Technical drawings of the kart with dimensions and bending: side, front and top views" loading="lazy">
+          </div>
+          <figcaption>Dimension and bending drawings — side, front and top views.</figcaption>
+        </figure>
+        <figure class="shot" data-reveal style="margin-top:var(--s-3)">
+          <div class="ph ph--plano" style="aspect-ratio:509/596" data-file="../media/03-tokio/plano-despiece.png">
+            <img src="../media/03-tokio/plano-despiece.png" alt="Exploded view of the kart with six numbered parts and their table: chassis, front suspension, rear suspension, steering, battery and seat" loading="lazy">
+          </div>
+          <figcaption>Exploded view — chassis, suspensions, steering, battery and seat.</figcaption>
+        </figure>
+      </div>
+      <div class="col-6 start-7" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">Full process</p>
+        <h3 class="h-sub">Nine steps of the<br><em>process</em></h3>
+        <ol class="process">
+          <li><strong>3D modelling and engineering calculations</strong> — geometry, chassis, dynamic behaviour.</li>
+          <li><strong>Adjustable ergonomic design</strong> — 1.50 to 1.90 m.</li>
+          <li><strong>Electric powertrain</strong>.</li>
+          <li><strong>Technical drawings</strong> for dimensions and bending.</li>
+          <li><strong>Sourcing of technical components</strong> — parts selected and integrated.</li>
+          <li><strong>Steel tube manufacturing</strong> — joint engineering and workshop assembly.</li>
+          <li><strong>Assembly manual</strong> — full build documentation, <em>331 pages</em> step by step.</li>
+          <li><strong>Paint and final finish</strong>.</li>
+          <li><strong>Real track testing</strong> — validating speed and turning radius.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEOS DE TALLER Y PISTA -->
+  <div class="section" style="padding-block:0 var(--s-6)">
+    <div class="wrap split" style="align-items:start">
+      <figure class="shot col-6" data-reveal>
+        <div class="ph" data-file="../media/03-tokio/taller.mp4" data-video="../media/03-tokio/taller.mp4"></div>
+        <!-- REVISAR: leyenda por confirmar. El video muestra el campus, no el taller. -->
+        <figcaption>The kart on the EAFIT campus.</figcaption>
+      </figure>
+      <figure class="shot col-6" data-reveal>
+        <div class="ph" data-file="../media/03-tokio/pista.mp4" data-video="../media/03-tokio/pista.mp4"></div>
+        <figcaption>Real track testing — validating speed and turning radius.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- RECONOCIMIENTO -->
+  <div class="section" style="padding-bottom:var(--s-7)">
+    <div class="wrap wrap--narrow">
+      <div class="award glass" data-reveal>
+        <span class="award__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5 7 22l5-2.6L17 22l-1.5-7.5"/></svg>
+        </span>
+        <div>
+          <p class="eyebrow" style="margin-bottom:.6rem">Recognition</p>
+          <h3>Best Project 5 <time datetime="2025">Semester 2025-1</time></h3>
+          <p class="body-copy">
+            We won the competition in <em>two categories</em>: speed and turning radius. The project
+            was recognised as Best Project 5 of semester 2025-1.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     04 · FONDO FAMILIAR CONSCIENTE
+     ══════════════════════════════════════════════════════════════ -->
+<section id="fondo" data-scene data-bg-light data-bg="../media/04-fondo/hero.jpg" data-bg-video="../media/04-fondo/fondo.mp4" style="--tint:var(--p4-tint)">
+
+  <!-- Detalle animado propio: forma orgánica que respira -->
+  <div class="motif motif--breathe" aria-hidden="true"></div>
+
+  <div class="section hero" style="padding-top:clamp(8rem,16vh,12rem)">
+    <div class="wrap">
+      <p class="hero__index" data-reveal>04 — <span style="font-style:normal;font-family:var(--body);font-size:.72em;letter-spacing:.18em;text-transform:uppercase">UX/UI service · Comfama</span></p>
+      <h2 class="hero__title" data-reveal>Conscious<br>Family Fund</h2>
+      <p class="hero__sub" data-reveal>A family savings service against <em>financial abuse</em> of older adults.</p>
+      <p data-reveal>
+        <span class="laurel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5 7 22l5-2.6L17 22l-1.5-7.5"/></svg>
+          <b>Invited to present at Comfama</b>
+          <time datetime="2025">2025-2</time>
+        </span>
+      </p>
+      <p class="body-copy hero__desc" data-reveal>
+        Every member contributes a monthly amount —those who can, a little more— with full
+        <em>transparency</em> over every movement. What actually protects people is support,
+        not control.
+      </p>
+
+      <div class="hero__foot">
+        <ul class="stats" data-reveal>
+          <li class="stat">
+            <p class="stat__num"><span data-count="37">0</span><span class="stat__unit">%</span></p>
+            <p class="stat__label">Had their subsidy appropriated (Medellín, 2022)</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="172000" data-sep="1">0</span></p>
+            <p class="stat__label">Older adults depend on subsidies</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="82">0</span><span class="stat__unit">%</span></p>
+            <p class="stat__label">Abuser lives in the same home</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="95">0</span><span class="stat__unit">%</span></p>
+            <p class="stat__label">Met their goals independently</p>
+          </li>
+        </ul>
+        <a class="pill" href="#fondo-reto" data-magnetic data-reveal>See project <span class="pill__dot"></span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTADA DEL PROYECTO, a sangre completa -->
+  <figure class="vband" data-reveal>
+    <div class="ph" data-file="../media/04-fondo/hero.jpg">
+      <img src="../media/04-fondo/hero.jpg" alt="Portada del proyecto Fondo Familiar Consciente para Comfama" loading="lazy">
+    </div>
+    <figcaption>Conscious Family Fund — the proposal presented to Comfama.</figcaption>
+  </figure>
+
+  <!-- EL RETO -->
+  <div class="section" id="fondo-reto">
+    <div class="wrap split">
+      <div class="col-6" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">The brief</p>
+        <h3 class="h-section"><em>37%</em> had their subsidies<br>taken from them</h3>
+        <p class="body-copy">
+          Financial abuse of older adults inside their own families. In Medellín, the Ombudsman's
+          Office reported that 37% of the older adults it assisted in 2022 had their subsidies
+          appropriated or their income manipulated. Around 172,000 older adults depend on subsidies
+          that often end up controlled by someone else.
+        </p>
+        <blockquote class="quote">
+          María is 74 and receives 80,000 pesos from the Colombia Mayor programme. Although the
+          subsidy is in her name, her daughter manages it on the grounds that <em>she "doesn't
+          understand money any more"</em>.
+          <cite>Reference case</cite>
+        </blockquote>
+      </div>
+      <figure class="shot col-5 start-8 bleed-r depth" data-reveal style="--bgimg:url('../media/04-fondo/personas.jpg')">
+        <div class="ph ph--wide" data-file="../media/04-fondo/personas.jpg">
+          <img src="../media/04-fondo/personas.jpg" alt="Lámina del caso de María, 74 años, beneficiaria del programa Colombia Mayor" loading="lazy">
+        </div>
+        <figcaption>María's case — the story that opened the research.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- INVESTIGACIÓN -->
+  <div class="section">
+    <div class="wrap split" style="align-items:start">
+      <div class="col-5" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">The research</p>
+        <h3 class="h-sub">What we <em>found</em></h3>
+        <p class="body-copy">
+          The inherited belief that parents should sacrifice for their children, and age wrongly
+          equated with incapacity. The finding that shaped the solution: what protects people is
+          <em>support</em>, not control.
+        </p>
+      </div>
+      <figure class="shot col-7 start-6" data-reveal>
+        <div class="ph ph--wide" data-file="../media/04-fondo/cifras.jpg">
+          <img src="../media/04-fondo/cifras.jpg" alt="Cuatro hallazgos de la investigación: 82% tiene al agresor en la misma casa, 72% usa el dinero como control, 40% cree que es obligación ceder el dinero, 65% vive bajo cultura del silencio" loading="lazy">
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <!-- PERSONAS -->
+  <div class="section">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal style="margin-bottom:var(--s-3)">Users</p>
+      <div class="split">
+        <div class="col-6 persona glass" data-reveal>
+          <div class="ph ph--wide" data-file="../media/04-fondo/marta.jpg" style="margin-bottom:var(--s-2)">
+            <img src="../media/04-fondo/marta.jpg" alt="Ficha de la persona Marta Restrepo, adulto mayor" loading="lazy">
+          </div>
+          <h4>Marta Restrepo</h4>
+          <span class="role" style="margin-bottom:0">Older adult</span>
+        </div>
+        <div class="col-6 persona glass" data-reveal>
+          <div class="ph ph--wide" data-file="../media/04-fondo/valentina.jpg" style="margin-bottom:var(--s-2)">
+            <img src="../media/04-fondo/valentina.jpg" alt="Ficha de la persona Valentina Zuluaga, madre de familia" loading="lazy">
+          </div>
+          <h4>Valentina Zuluaga</h4>
+          <span class="role" style="margin-bottom:0">Mother</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LA SOLUCIÓN -->
+  <div class="section">
+    <div class="wrap split">
+      <figure class="shot col-7 bleed-l depth" data-reveal style="--bgimg:url('../media/04-fondo/ui.jpg')">
+        <div class="ph ph--wide" data-file="../media/04-fondo/ui.jpg">
+          <img src="../media/04-fondo/ui.jpg" alt="Campaña de sensibilización: landing del fondo familiar, historias reales y piezas gráficas de Comfama" loading="lazy">
+        </div>
+        <figcaption>Awareness campaign — landing page, real stories and brand pieces.</figcaption>
+      </figure>
+      <figure class="shot col-12" data-reveal style="margin-top:var(--s-4)">
+        <div class="ph ph--wide" data-file="../media/04-fondo/plataforma.jpg">
+          <img src="../media/04-fondo/plataforma.jpg" alt="El Fondo Familiar integrado al portafolio de servicios de la plataforma de Comfama, junto a becas, subsidios y afiliaciones" loading="lazy">
+        </div>
+        <figcaption>The fund inside Comfama's real service portfolio — alongside scholarships, subsidies and memberships.</figcaption>
+      </figure>
+      <div class="col-5" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">The solution</p>
+        <h3 class="h-sub">Three fronts</h3>
+        <ol class="process">
+          <li><strong>Awareness campaign</strong> — educational content and real stories, like María's.</li>
+          <li><strong>Family savings fund</strong> — built into Comfama's service portfolio, alongside scholarships, subsidies and memberships.</li>
+          <li><strong>Benefits</strong> — the Comfama cultural pass, loyalty vouchers, and workshops on family finance and conscious decision-making.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO + VALIDACIÓN -->
+  <figure class="vband" data-reveal>
+    <div class="ph" data-file="../media/04-fondo/video.mp4" data-video="../media/04-fondo/video.mp4" data-poster="../media/04-fondo/hero.jpg"></div>
+    <figcaption>The video of the proposal presented to Comfama.</figcaption>
+  </figure>
+
+  <div class="section">
+    <div class="wrap split" style="align-items:center">
+      <div class="col-4" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">Validation</p>
+        <h3 class="h-sub">The <em>user</em><br>testing round</h3>
+      </div>
+      <figure class="shot col-7 start-6" data-reveal>
+        <div class="ph ph--wide" data-file="../media/04-fondo/resultados.jpg">
+          <img src="../media/04-fondo/resultados.jpg" alt="Resultados de la prueba con usuarios: 95% cumplió sus objetivos con autonomía, 95% valoró la estética y coherencia, 56% alcanzó reconocimiento del servicio sin depender de la memoria" loading="lazy">
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <!-- RECONOCIMIENTO -->
+  <div class="section" style="padding-bottom:var(--s-7)">
+    <div class="wrap wrap--narrow">
+      <div class="award glass" data-reveal>
+        <span class="award__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5 7 22l5-2.6L17 22l-1.5-7.5"/></svg>
+        </span>
+        <div>
+          <p class="eyebrow" style="margin-bottom:.6rem">Recognition</p>
+          <h3>Invited by Comfama <time datetime="2025">Semester 2025-2</time></h3>
+          <p class="body-copy">
+            Comfama invited us to a meeting to present the idea formally — direct validation from
+            the company for a proposal that began as an <em>academic exercise</em>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     05 · CONCHO
+     ══════════════════════════════════════════════════════════════ -->
+<section id="concho" data-scene data-bg="../media/05-concho/hero.jpg" data-bg-video="../media/05-concho/fondo.mp4" style="--tint:var(--p5-tint)">
+
+  <!-- Detalle animado propio: el diafragma de la cámara -->
+  <div class="motif motif--shutter" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="92"/>
+      <g>
+        <path d="M100 22 L164 100 L100 178 L36 100 Z"/>
+        <path d="M100 40 L150 100 L100 160 L50 100 Z"/>
+        <path d="M40 60 L160 60 L160 140 L40 140 Z"/>
+        <circle cx="100" cy="100" r="34"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="section hero" style="padding-top:clamp(8rem,16vh,12rem)">
+    <div class="wrap">
+      <p class="hero__index" data-reveal>05 — <span style="font-style:normal;font-family:var(--body);font-size:.72em;letter-spacing:.18em;text-transform:uppercase">Product Representation · EAFIT</span></p>
+      <h2 class="hero__title" data-reveal>Concho</h2>
+      <p class="hero__sub" data-reveal>Minifigura tipo LEGO a escala <em>7:1</em>.</p>
+      <p class="body-copy hero__desc" data-reveal>
+        Cabeza impresa en 3D, cuerpo y accesorios en madera, ropa en stickers. Todo
+        sellado, estucado, lijado y pintado hasta quedar con el acabado
+        <em>plástico</em> de una pieza LEGO.
+      </p>
+
+      <div class="hero__foot">
+        <ul class="stats" data-reveal>
+          <li class="stat">
+            <p class="stat__num"><span data-count="7">0</span><span class="stat__unit">:1</span></p>
+            <p class="stat__label">Figure scale</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="4">0</span><span class="stat__unit">téc.</span></p>
+            <p class="stat__label">Manufacturing techniques</p>
+          </li>
+          <li class="stat">
+            <p class="stat__num"><span data-count="1">0</span></p>
+            <p class="stat__label">Proyecto individual</p>
+          </li>
+        </ul>
+        <a class="pill" href="#concho-reto" data-magnetic data-reveal>See project <span class="pill__dot"></span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- EL RETO -->
+  <div class="section" id="concho-reto">
+    <div class="wrap split">
+      <div class="col-6" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">The brief</p>
+        <h3 class="h-section"><em>Seven</em> times<br>the original size</h3>
+        <p class="body-copy">
+          Diseñar desde cero una minifigura tipo LEGO a escala 7:1, inspirada en un personaje
+          con carácter propio. Proyecto individual.
+        </p>
+        <p class="body-copy">
+          At 7:1 the figure stands about 30 cm tall. At that size every joint, edge and surface
+          irregularity shows, so a good part of the work went into the <em>finish</em>.
+        </p>
+      </div>
+      <figure class="shot col-5 start-8 bleed-r depth" data-reveal style="--bgimg:url('../media/05-concho/figura.jpg')">
+        <div class="ph" style="aspect-ratio:9/16" data-file="../media/05-concho/figura.jpg">
+          <img src="../media/05-concho/figura.jpg" alt="La minifigura Concho terminada sobre una mesa del taller, con su cámara en la mano" loading="lazy">
+        </div>
+        <figcaption>The finished figure — seven times the size of a real minifigure.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- EL PERSONAJE -->
+  <div class="section">
+    <div class="wrap split">
+      <figure class="shot col-5 bleed-l depth" data-reveal style="--bgimg:url('../media/05-concho/render.jpg')">
+        <div class="ph" style="aspect-ratio:768/1365" data-file="../media/05-concho/render.jpg">
+          <img src="../media/05-concho/render.jpg" alt="Render del personaje Concho sobre una base circular metálica" loading="lazy">
+        </div>
+        <figcaption>First render — the character before it existed physically.</figcaption>
+      </figure>
+      <div class="col-6 start-7" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">The character</p>
+        <h3 class="h-sub">Concho, the toad<br>from <em>DTMF</em></h3>
+        <p class="body-copy">
+          Concho is the toad endemic to Puerto Rico that Bad Bunny turned into the visual lead of
+          <em>DTMF</em>. A unique species, recognisable by its crests and rough skin, standing for
+          pride, authenticity and the importance of protecting <em>local wildlife</em>.
+        </p>
+        <p class="body-copy">
+          The figure comes with a camera and a roll of film: accessories that reflect its curiosity
+          and explorer spirit, and that turn the piece into an object that tells stories.
+        </p>
+        <blockquote class="quote">
+          Acho PR es <em>otra cosa</em>.
+          <cite>Concho · closing line of the poster</cite>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANUFACTURA -->
+  <div class="section" style="padding-bottom:var(--s-7)">
+    <div class="wrap split" style="align-items:start">
+      <div class="col-5" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">Mixed manufacturing</p>
+        <h3 class="h-sub">How it is <em>made</em></h3>
+        <p class="body-copy">
+          The head was modelled and 3D printed, capturing its large eyes and very particular gaze.
+          The camera and film roll were made in wood, to give the piece a warmer, more
+          <em>handmade</em> quality.
+        </p>
+        <p class="body-copy">
+          The rest was the long part: gluing the pieces, applying sandable sealer, filling, sanding
+          and finally painting — until the surface stopped looking like wood and read as the
+          <em>plastic</em> of a LEGO piece.
+        </p>
+      </div>
+      <div class="col-6 start-7 card glass" data-reveal>
+        <table class="spec">
+          <caption>How it is made</caption>
+          <tbody>
+            <tr><th scope="row">Head</th><td>Modelled and 3D printed</td></tr>
+            <tr><th scope="row">Body, arms and legs</th><td>Wood — laser cut, turned and box-jointed</td></tr>
+            <tr><th scope="row">Finish</th><td>Glued, sandable sealer, filler, sanding and paint</td></tr>
+            <tr><th scope="row">Camera and film roll</th><td>Made in wood</td></tr>
+            <tr><th scope="row">Clothing</th><td>Resolved with stickers</td></tr>
+            <tr><th scope="row">Scale</th><td>7:1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALERÍA DE PROCESO -->
+  <div class="section" style="padding-block:0 var(--s-7)">
+    <div class="wrap split" style="align-items:start">
+      <figure class="shot col-4" data-reveal>
+        <div class="ph" style="aspect-ratio:3/4" data-file="../media/05-concho/proceso.jpg">
+          <img src="../media/05-concho/proceso.jpg" alt="El cuerpo en madera sin pintar, con la cabeza impresa en 3D todavía en blanco" loading="lazy">
+        </div>
+        <figcaption>The wooden body, before sealing and painting.</figcaption>
+      </figure>
+      <figure class="shot col-4" data-reveal>
+        <div class="ph" style="aspect-ratio:9/16" data-file="../media/05-concho/cabeza.jpg">
+          <img src="../media/05-concho/cabeza.jpg" alt="La cabeza impresa en 3D ya pintada, montada sobre un soporte metálico en el taller" loading="lazy">
+        </div>
+        <figcaption>The painted head, on the work stand.</figcaption>
+      </figure>
+      <figure class="shot col-4" data-reveal>
+        <div class="ph" style="aspect-ratio:3/4" data-file="../media/05-concho/espalda.jpg">
+          <img src="../media/05-concho/espalda.jpg" alt="Vista posterior de la figura terminada, con la frase Voy a Mimir escrita a mano en la espalda de la chaqueta" loading="lazy">
+        </div>
+        <figcaption>The back — <em>“Voy a Mimir”</em>, hand-lettered.</figcaption>
+      </figure>
+      <figure class="shot col-4" data-reveal>
+        <div class="ph" style="aspect-ratio:9/16" data-file="../media/05-concho/taller.jpg">
+          <img src="../media/05-concho/taller.jpg" alt="La figura terminada de pie sobre una mesa de trabajo, con estantes de materiales al fondo" loading="lazy">
+        </div>
+        <figcaption>The finished piece, on the workbench.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- PÓSTER DEL PROYECTO -->
+  <div class="section" style="padding-block:0 var(--s-7)">
+    <div class="wrap split" style="align-items:start">
+      <div class="col-4" data-reveal>
+        <p class="eyebrow" style="margin-bottom:var(--s-2)">Final deliverable</p>
+        <h3 class="h-sub">The submission <em>poster</em></h3>
+        <p class="body-copy">
+          The submission board for Product Representation: the character, the accessories, the
+          orthographic views, the exploded parts and the finishing process, all in a single
+          graphic piece.
+        </p>
+        <a class="pill" href="../media/05-concho/poster.jpg" target="_blank" rel="noopener"
+           data-magnetic style="margin-top:var(--s-3)">
+          View full size
+          <span class="pill__meta">JPG · 1890×2646</span>
+          <span class="pill__dot"></span>
+        </a>
+      </div>
+      <figure class="shot col-7 start-6" data-reveal>
+        <div class="ph ph--plano" style="aspect-ratio:1890/2646" data-file="../media/05-concho/poster.jpg">
+          <img src="../media/05-concho/poster.jpg" alt="Póster de entrega del proyecto Concho: presentación del personaje, accesorios, vistas ortográficas, despiece y proceso de acabado" loading="lazy">
+        </div>
+        <figcaption>Submission poster — Product Representation, EAFIT.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     CONTACTO
+     ══════════════════════════════════════════════════════════════ -->
+<section class="section contact" id="contacto" data-scene data-bg="../media/00-general/intro.jpg" data-bg-video="../media/00-general/intro.mp4">
+  <div class="wrap wrap--narrow">
+    <p class="eyebrow" data-reveal>Contact</p>
+    <h2 class="contact__big" data-reveal style="margin-top:var(--s-2)">
+      Let's <em>talk</em>
+    </h2>
+    <div class="contact__links" data-reveal>
+      <a class="pill" href="mailto:mrjsotalvaro@gmail.com" data-magnetic>mrjsotalvaro@gmail.com <span class="pill__dot"></span></a>
+      <!-- Reemplazar el # por la URL real del perfil de LinkedIn -->
+      <a class="pill" href="#" data-magnetic>LinkedIn <span class="pill__dot"></span></a>
+    </div>
+    <div class="colophon" data-reveal>
+      <span>María José Otálvaro</span>
+      <span>Product Design Engineering · EAFIT</span>
+      <span>Medellín, Colombia</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine    = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ════════════════════════════════════════════════════════════
+     1 · ESCENAS — crossfade cinematográfico entre fotografías
+     Cada sección aporta un peso igual a cuánto de la pantalla
+     ocupa. Se normalizan los pesos, así que en el límite entre
+     dos proyectos las dos fotos se funden en vez de cortarse.
+     ════════════════════════════════════════════════════════════ */
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('[data-scene]'));
+  var host   = document.getElementById('sceneLayers');
+  var layers = scenes.map(function(sec){
+    var el = document.createElement('div');
+    el.className = 'scene__layer scene__layer--blur' +
+                   (sec.hasAttribute('data-bg-light') ? ' scene__layer--light' : '');
+    var bg   = sec.getAttribute('data-bg');
+    var vid  = sec.getAttribute('data-bg-video');
+    var tint = (getComputedStyle(sec).getPropertyValue('--tint') || '').trim() || '#6b665c';
+
+    /* Si la escena tiene video, va encima de la foto: la foto queda como
+       primer fotograma mientras el video carga, y como respaldo si no llega.
+       El video no usa loop: se desvanece antes de terminar y vuelve a entrar,
+       para que el corte del bucle no se note. */
+    if (vid && !reduced){
+      var v = document.createElement('video');
+      v.src = vid; v.muted = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute('muted',''); v.setAttribute('playsinline','');
+      v.preload = 'auto';
+      v.className = 'scene__video';
+      v.addEventListener('loadeddata', function(){ v.style.opacity = '1'; });
+      v.addEventListener('timeupdate', function(){
+        if (!v.duration) return;
+        if (v.duration - v.currentTime <= 0.55) v.style.opacity = '0';
+      });
+      v.addEventListener('ended', function(){
+        v.currentTime = 0;
+        var p = v.play();
+        if (p && p.catch) p.catch(function(){});
+        v.style.opacity = '1';
+      });
+      el.appendChild(v);
+    }
+    // La fotografía va encima; debajo, un degradado con el neutro del proyecto,
+    // para que la escena tenga cuerpo aunque la imagen todavía no exista.
+    el.style.backgroundImage =
+      (bg ? "url('" + bg + "'), " : "") +
+      "radial-gradient(120% 90% at 30% 15%, " + tint + " 0%, transparent 62%), " +
+      "linear-gradient(200deg, " + tint + " 0%, #14120e 68%)";
+    el.style.backgroundColor = '#14120e';
+    host.appendChild(el);
+    return el;
+  });
+
+  var progressBar = document.getElementById('navProgress');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__link[href^="#"]'));
+
+  function paintScenes(){
+    var vh = window.innerHeight;
+    var weights = [], total = 0;
+
+    for (var i = 0; i < scenes.length; i++){
+      var r = scenes[i].getBoundingClientRect();
+      // superposición de la sección con el viewport, en fracción de pantalla
+      var overlap = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+      var w = overlap / vh;
+      weights.push(w);
+      total += w;
+    }
+    if (total <= 0) total = 1;
+
+    var best = 0, bestW = -1;
+    for (var j = 0; j < layers.length; j++){
+      var o = weights[j] / total;
+      layers[j].style.opacity = o.toFixed(3);
+      if (!reduced){
+        // parallax mínimo: el fondo se mueve menos que el contenido
+        var rect = scenes[j].getBoundingClientRect();
+        var p = (vh - rect.top) / (vh + rect.height);   // 0 → 1 al atravesar
+        var shift = (p - .5) * -3;                       // ±1.5%
+        layers[j].style.transform = 'scale(1.06) translate3d(0,' + shift.toFixed(2) + '%,0)';
+      }
+      if (weights[j] > bestW){ bestW = weights[j]; best = j; }
+    }
+
+    // Progreso + enlace activo
+    var doc = document.documentElement;
+    var pct = doc.scrollTop / Math.max(1, doc.scrollHeight - doc.clientHeight);
+    progressBar.style.width = (pct * 100).toFixed(2) + '%';
+
+    var activeId = scenes[best].id;
+    for (var k = 0; k < navLinks.length; k++){
+      var isOn = navLinks[k].getAttribute('href') === '#' + activeId;
+      if (isOn) navLinks[k].setAttribute('aria-current','true');
+      else navLinks[k].removeAttribute('aria-current');
+    }
+  }
+
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){ paintScenes(); ticking = false; });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  paintScenes();
+
+
+  /* ════════════════════════════════════════════════════════════
+     2a · TITULARES palabra por palabra
+     Se parte solo el texto suelto: los <em> y <br> se conservan
+     intactos, así la itálica mezclada dentro de la frase sobrevive.
+     ════════════════════════════════════════════════════════════ */
+  function splitWords(el){
+    var nodes = Array.prototype.slice.call(el.childNodes);
+    var frag = document.createDocumentFragment();
+    nodes.forEach(function(node){
+      if (node.nodeType === 3){                       // texto suelto
+        var parts = node.textContent.split(/(\s+)/);
+        parts.forEach(function(p){
+          if (!p) return;
+          if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+          var s = document.createElement('span');
+          s.className = 'w';
+          s.textContent = p;
+          frag.appendChild(s);
+        });
+      } else if (node.nodeName === 'BR'){
+        frag.appendChild(node.cloneNode(false));
+      } else {                                        // <em> y demás: una unidad
+        var wrap = document.createElement('span');
+        wrap.className = 'w';
+        wrap.appendChild(node.cloneNode(true));
+        frag.appendChild(wrap);
+      }
+    });
+    el.textContent = '';
+    el.appendChild(frag);
+    el.classList.add('blur-words');
+    // el escalonado se aplica por palabra
+    var ws = el.querySelectorAll('.w');
+    for (var i = 0; i < ws.length; i++) ws[i].style.transitionDelay = (i * 100) + 'ms';
+  }
+
+  if (!reduced && 'IntersectionObserver' in window){
+    var heads = document.querySelectorAll('.hero__title, .intro__name, .h-section, .contact__big');
+    var wio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        wio.unobserve(e.target);
+      });
+    }, {threshold:.15});
+
+    for (var hh = 0; hh < heads.length; hh++){
+      // El titular se anima por palabras: se le quita el reveal de bloque
+      // para que no haya dos animaciones montadas una sobre otra.
+      heads[hh].removeAttribute('data-reveal');
+      splitWords(heads[hh]);
+      wio.observe(heads[hh]);
+    }
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     2b · SCROLL REVEAL con delays escalonados entre hermanos
+     ════════════════════════════════════════════════════════════ */
+  var reveals = document.querySelectorAll('[data-reveal]');
+  if (reduced || !('IntersectionObserver' in window)){
+    for (var a = 0; a < reveals.length; a++) reveals[a].classList.add('is-in');
+  } else {
+    var seen = new WeakMap();
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        // índice entre hermanos revelables → delay escalonado (máx 8)
+        var sibs = el.parentElement ? el.parentElement.querySelectorAll(':scope > [data-reveal]') : [];
+        var idx = Array.prototype.indexOf.call(sibs, el);
+        var delay = Math.min(idx < 0 ? 0 : idx, 7) * 80;
+        el.style.transitionDelay = delay + 'ms';
+        el.classList.add('is-in');
+        io.unobserve(el);
+        // Un filter: blur(0) residual sigue creando contexto de composición y
+        // anula el backdrop-filter de las tarjetas de vidrio hijas.
+        // Al terminar la transición se retira del todo.
+        el.addEventListener('transitionend', function done(ev){
+          if (ev.target !== el || ev.propertyName !== 'filter') return;
+          el.style.filter = 'none';
+          el.removeEventListener('transitionend', done);
+        });
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    for (var b = 0; b < reveals.length; b++) io.observe(reveals[b]);
+  }
+
+
+  /* ════════════════════════════════════════════════════════════
+     3 · CONTADORES — las cifras cuentan al entrar en pantalla
+     ════════════════════════════════════════════════════════════ */
+  /* Formato inglés: punto decimal y coma de millares — al revés que la
+     versión en español. 99.1 y 172,000, no 99,1 y 172.000. */
+  function formatNum(v, dec, sep){
+    var s = dec > 0 ? v.toFixed(dec) : String(Math.round(v));
+    if (sep){
+      var parts = s.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      s = parts.join('.');
+    }
+    return s;
+  }
+
+  var counters = document.querySelectorAll('[data-count]');
+  function runCounter(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var dec    = parseInt(el.getAttribute('data-dec') || '0', 10);
+    var sep    = el.getAttribute('data-sep') === '1';
+    if (reduced){ el.textContent = formatNum(target, dec, sep); return; }
+
+    var dur = 1400, t0 = null;
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var eased = 1 - Math.pow(1 - p, 4);           // expo.out
+      el.textContent = formatNum(target * eased, dec, sep);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = formatNum(target, dec, sep);
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (!('IntersectionObserver' in window)){
+    for (var c = 0; c < counters.length; c++) runCounter(counters[c]);
+  } else {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        runCounter(e.target);
+        cio.unobserve(e.target);
+      });
+    }, {threshold:.6});
+    for (var d = 0; d < counters.length; d++) cio.observe(counters[d]);
+  }
+
+
+  /* ════════════════════════════════════════════════════════════
+     4 · IMÁGENES — fade-in al cargar, placeholder si falta
+     ════════════════════════════════════════════════════════════ */
+  /* Figuras con video: se monta sobre el marco, con la foto de respaldo
+     debajo. Solo arranca cuando entra en pantalla, para no descargar todos
+     los videos de golpe al abrir la página. */
+  var vidFigs = document.querySelectorAll('.ph[data-video]');
+  for (var vf = 0; vf < vidFigs.length; vf++){
+    (function(ph){
+      if (reduced) return;
+      var v = document.createElement('video');
+      v.src = ph.getAttribute('data-video');
+      v.muted = true; v.loop = true; v.playsInline = true;
+      v.setAttribute('muted',''); v.setAttribute('playsinline','');
+      v.preload = 'none';
+      v.className = 'ph__video';
+      // Imagen de portada: se ve al instante mientras el video baja, en vez
+      // del recuadro vacío. Un MP4 de 3 MB tarda ~5 s en esta conexión.
+      var poster = ph.getAttribute('data-poster');
+      if (poster){
+        v.poster = poster;
+        v.style.opacity = '1';          // el póster ya es contenido visible
+        ph.classList.add('is-loaded');
+      }
+      ph.appendChild(v);
+      v.addEventListener('loadeddata', function(){
+        ph.classList.add('is-loaded');
+        v.style.opacity = '1';
+      });
+      /* El marco se adapta a la proporción real del video. Sin esto, un
+         video vertical metido en un marco 16/9 se recorta casi entero.
+         La banda a sangre no se toca: ahí manda el 16/9 del diseño. */
+      v.addEventListener('loadedmetadata', function(){
+        if (ph.closest('.vband')) return;
+        if (!v.videoWidth || !v.videoHeight) return;
+        ph.style.aspectRatio = v.videoWidth + ' / ' + v.videoHeight;
+        // Un video vertical a todo el ancho se vuelve una columna de 1200px
+        // de alto en móvil. Se limita por altura y se centra.
+        if (v.videoHeight > v.videoWidth) ph.classList.add('is-portrait');
+      });
+      var pausedByUser = false;
+      if ('IntersectionObserver' in window){
+        var vio = new IntersectionObserver(function(en){
+          en.forEach(function(e){
+            if (e.isIntersecting && !pausedByUser){
+              v.preload = 'auto';
+              var p = v.play(); if (p && p.catch) p.catch(function(){});
+            } else { v.pause(); }
+          });
+        }, {
+          // Empieza a descargar cuando aún falta una pantalla y media para
+          // llegar, no cuando ya está a la vista. Así llega listo.
+          rootMargin: '150% 0px 150% 0px',
+          threshold: 0.01
+        });
+        vio.observe(ph);
+      }
+
+      /* Un video que arranca solo y se repite necesita control de pausa
+         (WCAG 2.2.2). Solo en las bandas: las figuras pequeñas paran solas
+         al salir de pantalla. También permite activar el sonido, que el
+         navegador bloquea si no lo pide una persona. */
+      var band = ph.closest('.vband');
+      if (band){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'vband__btn';
+        btn.textContent = 'Pausar';
+        btn.setAttribute('aria-label', 'Pausar el video');
+        btn.addEventListener('click', function(){
+          if (v.paused){
+            pausedByUser = false;
+            var p = v.play(); if (p && p.catch) p.catch(function(){});
+            btn.textContent = 'Pausar';
+            btn.setAttribute('aria-label','Pausar el video');
+          } else {
+            pausedByUser = true;
+            v.pause();
+            btn.textContent = 'Reproducir';
+            btn.setAttribute('aria-label','Reproducir el video');
+          }
+        });
+        band.appendChild(btn);
+
+        var snd = document.createElement('button');
+        snd.type = 'button';
+        snd.className = 'vband__btn vband__btn--snd';
+        snd.textContent = 'Sonido';
+        snd.setAttribute('aria-label','Activar el sonido del video');
+        snd.addEventListener('click', function(){
+          v.muted = !v.muted;
+          snd.textContent = v.muted ? 'Sonido' : 'Silenciar';
+          snd.setAttribute('aria-label', v.muted ? 'Activar el sonido del video' : 'Silenciar el video');
+        });
+        band.appendChild(snd);
+      }
+    })(vidFigs[vf]);
+  }
+
+  var shots = document.querySelectorAll('.ph img');
+  for (var s = 0; s < shots.length; s++){
+    (function(img){
+      function ok(){ img.parentElement.classList.add('is-loaded'); }
+      if (img.complete && img.naturalWidth > 0) ok();
+      else {
+        img.addEventListener('load', ok);
+        img.addEventListener('error', function(){ img.style.display = 'none'; });
+      }
+    })(shots[s]);
+  }
+
+
+  /* ════════════════════════════════════════════════════════════
+     5 · CURSOR + BOTONES MAGNÉTICOS
+     Solo en punteros finos: en táctil no se activa nada de esto.
+     ════════════════════════════════════════════════════════════ */
+  if (fine && !reduced){
+    var halo = document.getElementById('halo');
+    var hx = window.innerWidth / 2, hy = window.innerHeight / 2;
+    var tx = hx, ty = hy, raf = null;
+
+    function loop(){
+      hx += (tx - hx) * 0.16;
+      hy += (ty - hy) * 0.16;
+      halo.style.transform = 'translate3d(' + hx.toFixed(1) + 'px,' + hy.toFixed(1) + 'px,0)';
+      raf = requestAnimationFrame(loop);
+    }
+    loop();
+
+    document.addEventListener('mousemove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      halo.classList.add('is-on');
+
+      var t = e.target;
+      var media = t.closest && t.closest('.ph, figure, .scene');
+      var text  = t.closest && t.closest('p, h1, h2, h3, h4, li, td, th, cite, .lede');
+      halo.classList.toggle('on-media', !!media);
+      halo.classList.toggle('on-text', !media && !!text);
+    }, {passive:true});
+
+    document.addEventListener('mouseleave', function(){ halo.classList.remove('is-on'); });
+
+    // Magnético: el botón se acerca al cursor, con tirón acotado
+    var mags = document.querySelectorAll('[data-magnetic]');
+    for (var m = 0; m < mags.length; m++){
+      (function(btn){
+        var strength = 0.32, radius = 90;
+        function move(e){
+          var r = btn.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width / 2);
+          var dy = e.clientY - (r.top + r.height / 2);
+          var dist = Math.hypot(dx, dy);
+          if (dist > radius + Math.max(r.width, r.height) / 2){ reset(); return; }
+          btn.style.transition = 'transform .12s linear';
+          btn.style.transform  = 'translate3d(' + (dx * strength).toFixed(1) + 'px,' + (dy * strength).toFixed(1) + 'px,0)';
+        }
+        function reset(){
+          btn.style.transition = 'transform .6s cubic-bezier(.16,1,.3,1)';
+          btn.style.transform  = 'translate3d(0,0,0)';
+        }
+        btn.addEventListener('mousemove', move);
+        btn.addEventListener('mouseleave', reset);
+        btn.addEventListener('blur', reset);
+      })(mags[m]);
+    }
+  }
+
+})();
+</script>
+</body>
+</html>

@@ -14,6 +14,9 @@
 <meta property="og:locale" content="es_CO">
 <meta property="og:title" content="María José Otálvaro — Diseño de Producto">
 <meta property="og:description" content="Cinco proyectos de diseño de producto: un aerogenerador para Enel Green Power, una luminaria bioinspirada, un kart eléctrico, un servicio para Comfama y una minifigura a escala 7:1.">
+<link rel="alternate" hreflang="es" href="https://mrjsotalvaro.github.io/Mar-a-Jos-Otalvaro-/">
+<link rel="alternate" hreflang="en" href="https://mrjsotalvaro.github.io/Mar-a-Jos-Otalvaro-/en/">
+<link rel="alternate" hreflang="x-default" href="https://mrjsotalvaro.github.io/Mar-a-Jos-Otalvaro-/">
 <meta property="og:url" content="https://mrjsotalvaro.github.io/Mar-a-Jos-Otalvaro-/">
 <meta property="og:image" content="https://mrjsotalvaro.github.io/Mar-a-Jos-Otalvaro-/media/01-zyphra/hero.jpg">
 <meta property="og:image:alt" content="Parque eólico con la fachada escultórica Zyphra aplicada sobre las torres">
@@ -216,6 +219,14 @@ main{position:relative;z-index:1}
   background:var(--on-photo);opacity:.5;
   transition:width .12s linear;
 }
+/* Botón de idioma: separado del resto por una línea fina, para que se lea
+   como un control distinto y no como un proyecto más. */
+.nav__lang{
+  margin-left:.3rem;padding-inline:.85rem;
+  border-left:1px solid var(--glass-line);
+  border-radius:0 999px 999px 0;
+  font-weight:500;letter-spacing:.1em;
+}
 .nav__link{
   position:relative;
   display:flex;align-items:baseline;gap:.45rem;
@@ -244,7 +255,15 @@ main{position:relative;z-index:1}
   .nav__home .nav__name{display:inline}
   /* 44px es el mínimo táctil: con el nombre oculto, solo el número
      dejaba botones de 32px de ancho, imposibles de acertar con el pulgar. */
-  .nav__link{padding:.5rem .55rem;min-width:44px;justify-content:center}
+  /* Botón de idioma: separado del resto por una línea fina, para que se lea
+   como un control distinto y no como un proyecto más. */
+.nav__lang{
+  margin-left:.3rem;padding-inline:.85rem;
+  border-left:1px solid var(--glass-line);
+  border-radius:0 999px 999px 0;
+  font-weight:500;letter-spacing:.1em;
+}
+.nav__link{padding:.5rem .55rem;min-width:44px;justify-content:center}
   .nav__num{font-size:1em;opacity:1}
 }
 
@@ -1008,6 +1027,7 @@ main > section{overflow-x:clip}
   <a class="nav__link" href="#tokio"><span class="nav__num">03</span><span class="nav__name">Tokio</span></a>
   <a class="nav__link" href="#fondo"><span class="nav__num">04</span><span class="nav__name">Fondo Familiar</span></a>
   <a class="nav__link" href="#concho"><span class="nav__num">05</span><span class="nav__name">Concho</span></a>
+  <a class="nav__link nav__lang" href="en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
 </nav>
 
 <main id="contenido">
